@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BSB Pronunciation Review Studio</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>BSB Pronunciation Review Studio</h1>
+      <span class="subtitle" id="brandSubtitle">Kokoro-82M &middot; American English &middot; af_bella (default) &amp; am_fenrir</span>
+    </div>
+    <div class="voice-picker">
+      <label class="field-label" for="maleVoiceSelect">Male Voice:</label>
+      <select id="maleVoiceSelect"></select>
+    </div>
+    <div class="progress-stats" id="progressStats">Loading...</div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="names">Names &amp; All-Caps</button>
+      <button class="tab-btn" data-tab="homographs">Homographs</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: NAMES & ALL-CAPS -->
+    <section id="tab-names" class="tab-panel active">
+      <div class="toolbar">
+        <div class="filter-pills" id="wordFilterPills">
+          <button class="pill active" data-filter="pending">Pending</button>
+          <button class="pill" data-filter="espeak">Espeak Fallback</button>
+          <button class="pill" data-filter="foreign">Foreign / Questionable</button>
+          <button class="pill" data-filter="allcaps">All-Caps (31)</button>
+          <button class="pill" data-filter="all">All Names</button>
+          <button class="pill" data-filter="edited">Edited</button>
+          <button class="pill" data-filter="approved">Approved</button>
+        </div>
+        <div class="controls-row">
+          <input type="search" id="wordSearch" placeholder="Search word..." />
+          <select id="wordBookFilter">
+            <option value="">All Books</option>
+          </select>
+          <select id="wordSort">
+            <option value="count_desc">Sort: Frequency (High → Low)</option>
+            <option value="espeak_first">Sort: Espeak Fallback First</option>
+            <option value="alpha_asc">Sort: Alphabetical (A → Z)</option>
+          </select>
+          <input type="text" id="addWordInput" placeholder="Add any word (e.g. prophesied)..." />
+          <button class="btn" id="btnAddWord" type="button">+ Add Word</button>
+          <span class="match-count" id="wordMatchCount">0 words</span>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <aside class="word-list" id="wordList"></aside>
+
+        <section class="editor-pane" id="wordEditorPane">
+          <div class="empty-state" id="wordEmptyState">Select a word from the list to begin.</div>
+          <div id="wordEditorContent" class="hidden">
+            <div class="word-header">
+              <div>
+                <h2 id="edWordTitle">—</h2>
+                <div class="badges" id="edBadges"></div>
+              </div>
+              <div class="play-group">
+                <span class="group-label">Play Word:</span>
+                <button class="btn btn-play" id="btnPlayWordBella">af_bella</button>
+                <button class="btn btn-play" id="btnPlayWordFenrir">am_fenrir</button>
+                <button class="btn btn-play-both" id="btnPlayWordBoth">Play Both</button>
+              </div>
+            </div>
+
+            <div class="editor-box">
+              <div class="editor-row">
+                <label class="field-label">Target Voice:</label>
+                <div class="segmented" id="targetVoiceGroup">
+                  <button class="seg-btn active" data-voice="both">Both Voices (default)</button>
+                  <button class="seg-btn" data-voice="af_bella">af_bella only</button>
+                  <button class="seg-btn" id="btnTargetMale" data-role="male" data-voice="am_fenrir">am_fenrir only</button>
+                </div>
+
+                <label class="field-label ml-auto">Input Mode:</label>
+                <div class="segmented" id="inputModeGroup">
+                  <button class="seg-btn active" data-mode="ipa">IPA Phonemes</button>
+                  <button class="seg-btn" data-mode="respelling">Plain-English</button>
+                </div>
+              </div>
+
+              <div class="input-row">
+                <input type="text" id="edPhonemeInput" class="mono-input" spellcheck="false" autocomplete="off" />
+              </div>
+
+              <div class="preview-meta">
+                <span>Default Misaki: <code id="edDefaultPhonemes">—</code></span>
+                <span>Will send to Kokoro: <code id="edKokoroPreview">—</code></span>
+              </div>
+
+              <div class="ipa-bar" id="ipaBar"></div>
+
+              <div class="action-row">
+                <button class="btn btn-secondary" id="btnSaveDraft">Save Edit</button>
+                <button class="btn btn-ghost" id="btnResetWord">Reset</button>
+                <button class="btn btn-primary ml-auto" id="btnApproveNext">Approve &amp; Next (Enter)</button>
+              </div>
+              <div class="shortcut-hint">
+                Shortcuts: <kbd>Space</kbd> Play Word (selected speaker) &middot; <kbd>Shift+Space</kbd> Play Sample Verse &middot; <kbd>Enter</kbd> Save &amp; Next &middot; <kbd>Ctrl+key</kbd> Insert IPA symbol
+              </div>
+            </div>
+
+            <div class="samples-box">
+              <div class="samples-header">
+                <h3>Sample Verses</h3>
+                <div class="sample-tabs" id="sampleTabs"></div>
+                <div class="play-group ml-auto">
+                  <span class="group-label">Play in Verse:</span>
+                  <button class="btn btn-play" id="btnPlayVerseBella">af_bella</button>
+                  <button class="btn btn-play" id="btnPlayVerseFenrir">am_fenrir</button>
+                  <button class="btn btn-play-both" id="btnPlayVerseBoth">Play Both</button>
+                </div>
+              </div>
+              <div class="sample-ref" id="sampleRef"></div>
+              <p class="sample-text" id="sampleText"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 2: HOMOGRAPHS -->
+    <section id="tab-homographs" class="tab-panel">
+      <div class="toolbar">
+        <div class="controls-row">
+          <select id="homoLemmaFilter"></select>
+          <select id="homoPredFilter">
+            <option value="">All Predicted Phonemes</option>
+          </select>
+          <select id="homoStatusFilter">
+            <option value="all">Status: All</option>
+            <option value="pending">Status: Unreviewed</option>
+            <option value="overridden">Status: Overridden</option>
+          </select>
+          <select id="homoBookFilter">
+            <option value="">All Books</option>
+          </select>
+          <input type="search" id="homoSearch" placeholder="Search verse text or ref..." />
+          <span class="match-count" id="homoMatchCount">0 verses</span>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <aside class="word-list" id="homoList"></aside>
+
+        <section class="editor-pane" id="homoEditorPane">
+          <div class="empty-state" id="homoEmptyState">Select a homograph occurrence to review.</div>
+          <div id="homoEditorContent" class="hidden">
+            <div class="word-header">
+              <div>
+                <h2 id="hEdTitle">—</h2>
+                <div class="badges" id="hEdBadges"></div>
+              </div>
+              <div class="play-group">
+                <span class="group-label">Play Full Verse:</span>
+                <button class="btn btn-play" id="btnHomoBella">af_bella</button>
+                <button class="btn btn-play" id="btnHomoFenrir">am_fenrir</button>
+                <button class="btn btn-play-both" id="btnHomoBoth">Play Both</button>
+              </div>
+            </div>
+
+            <div class="samples-box">
+              <p class="sample-text" id="hEdVerseText"></p>
+              <div class="preview-meta">
+                <span>Misaki context prediction for <strong id="hEdWord"></strong>: <code id="hEdPred">—</code></span>
+              </div>
+            </div>
+
+            <div class="editor-box">
+              <div class="editor-row">
+                <label class="field-label">Target Voice:</label>
+                <div class="segmented" id="homoTargetVoiceGroup">
+                  <button class="seg-btn active" data-voice="both">Both Voices</button>
+                  <button class="seg-btn" data-voice="af_bella">af_bella only</button>
+                  <button class="seg-btn" id="btnHomoTargetMale" data-role="male" data-voice="am_fenrir">am_fenrir only</button>
+                </div>
+              </div>
+              <div class="quick-picks" id="homoQuickPicks"></div>
+              <div class="input-row">
+                <input type="text" id="hEdCustomInput" class="mono-input" placeholder="Custom override e.g. [bow](/bˈW/) or plain text..." />
+              </div>
+              <div class="action-row">
+                <button class="btn btn-primary" id="btnHomoSave">Save &amp; Next</button>
+                <button class="btn btn-ghost" id="btnHomoClear">Clear Override</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <audio id="audioPlayer" class="hidden"></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>

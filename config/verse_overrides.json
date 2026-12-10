@@ -1,0 +1,16 @@
+{
+  "_schema": {
+    "description": "Per-verse word/phrase overrides for context-dependent homographs. Keyed by '<BOOK> <CH>:<V>'. Each word maps to {replacement, voice_overrides, status, note}.",
+    "example": {
+      "GEN 27:29": {
+        "bow": {
+          "replacement": "[bow](/bˈW/)",
+          "voice_overrides": {},
+          "status": "approved",
+          "note": "bend down"
+        }
+      }
+    }
+  },
+  "verses": {}
+}
