@@ -172,7 +172,7 @@
       "default_phonemes": "ðˈɛɹ"
     },
     "PARSIN": {
-      "replacement": "[PARSIN](/pɑrsˈin/)",
+      "replacement": "[PARSIN](/pɑɹsˈin/)",
       "voice_overrides": {},
       "status": "approved",
       "category": "deity_or_allcaps",
@@ -181,7 +181,7 @@
       "default_phonemes": "pˌiˌAˌɑɹˌɛsˌIˈɛn"
     },
     "PERES": {
-      "replacement": "[PERES](/pɛrˈɛz/)",
+      "replacement": "[PERES](/pɛɹˈɛz/)",
       "voice_overrides": {},
       "status": "approved",
       "category": "deity_or_allcaps",
@@ -570,7 +570,7 @@
     "Joab": {
       "replacement": "[Joab](/ʤˈOˌæb/)",
       "voice_overrides": {},
-      "status": "edited",
+      "status": "approved",
       "category": "proper_noun",
       "count": 154,
       "espeak_fallback": true,
@@ -3286,7 +3286,7 @@
       "default_phonemes": "ʤˈɛfənˌA"
     },
     "Manoah": {
-      "replacement": "[Manoah](/mənOə/)",
+      "replacement": "[Manoah](/mənˈOə/)",
       "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
@@ -3639,7 +3639,7 @@
     "Hoshea": {
       "replacement": "[Hoshea](/hOʃˈiə/)",
       "voice_overrides": {},
-      "status": "edited",
+      "status": "approved",
       "category": "proper_noun",
       "count": 14,
       "espeak_fallback": true,
@@ -13777,7 +13777,7 @@
       "default_phonemes": "ˈɛlzəbˌɑd"
     },
     "Elzaphan": {
-      "replacement": "[Elzaphan](/ˌɛlzˈEfən/)",
+      "replacement": "[Elzaphan](/ˈɛlzəfæn/)",
       "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
@@ -13849,7 +13849,7 @@
       "default_phonemes": "ˈɛɹɛk"
     },
     "Eri": {
-      "replacement": "[Eri](/ɛɹi/)",
+      "replacement": "[Eri](/ˈɛɹi/)",
       "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
@@ -15552,7 +15552,7 @@
     "Mehujael": {
       "replacement": "[Mehujael](/məhˈuʤɛəl/)",
       "voice_overrides": {},
-      "status": "edited",
+      "status": "approved",
       "category": "proper_noun",
       "count": 2,
       "espeak_fallback": true,
@@ -15703,7 +15703,7 @@
       "default_phonemes": "mˈɪnɪθ"
     },
     "Mishal": {
-      "replacement": "[Mishal](/miʃəl/)",
+      "replacement": "[Mishal](/mˈiʃəl/)",
       "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
@@ -26602,7 +26602,7 @@
       "default_phonemes": "sˈæbtə"
     },
     "Sachia": {
-      "replacement": "[Sachia](/sɑkiiə/)",
+      "replacement": "[Sachia](/sɑkˈiə/)",
       "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
