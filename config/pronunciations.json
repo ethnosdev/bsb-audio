@@ -4456,10 +4456,8 @@
       "default_phonemes": "ʤˈO"
     },
     "Jozabad": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Jozabad](/ʤˈɑzəbˌæd/)"
-      },
+      "replacement": "[Jozabad](/ʤˈɑzəbˌæd/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 11,
@@ -4467,10 +4465,8 @@
       "default_phonemes": "ʤˈɑzəbˌɑd"
     },
     "Kedesh": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Kedesh](/kˈAdəʃ/)"
-      },
+      "replacement": "[Kedesh](/kˈAdəʃ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 11,
@@ -4487,10 +4483,8 @@
       "default_phonemes": "kˈɛnæz"
     },
     "Kidron": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Kidron](/kˈɪdɹɑn/)"
-      },
+      "replacement": "[Kidron](/kˈɪdɹɑn/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 11,
@@ -4498,10 +4492,8 @@
       "default_phonemes": "kˈɪdɹən"
     },
     "Michmash": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Michmash](/mˈɪkmæʃ/)"
-      },
+      "replacement": "[Michmash](/mˈɪkmæʃ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 11,
@@ -4527,10 +4519,8 @@
       "default_phonemes": "mˈunz"
     },
     "Paran": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Paran](/pəɹˈɑn/)"
-      },
+      "replacement": "[Paran](/pəɹˈɑn/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 11,
@@ -4538,10 +4528,8 @@
       "default_phonemes": "pˈæɹən"
     },
     "Rezin": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Rezin](/ɹˈɛzɪn/)"
-      },
+      "replacement": "[Rezin](/ɹˈɛzɪn/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 11,
@@ -4558,10 +4546,8 @@
       "default_phonemes": "ɹˈɪblə"
     },
     "Teman": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Teman](/tˈimən/)"
-      },
+      "replacement": "[Teman](/tˈimən/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 11,
@@ -4596,10 +4582,8 @@
       "default_phonemes": "ˈuzi"
     },
     "Zalmunna": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Zalmunna](/zælmˈunə/)"
-      },
+      "replacement": "[Zalmunna](/zælmˈunə/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 11,
@@ -4607,10 +4591,8 @@
       "default_phonemes": "zˈælmʌnə"
     },
     "Zebah": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Zebah](/zˈibə/)"
-      },
+      "replacement": "[Zebah](/zˈibə/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 11,
@@ -4636,10 +4618,8 @@
       "default_phonemes": "zˈObə"
     },
     "Achaia": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Achaia](/əkˈAə/)"
-      },
+      "replacement": "[Achaia](/əkˈAə/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4647,10 +4627,8 @@
       "default_phonemes": "əʧˈAə"
     },
     "Aijalon": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Aijalon](/ˈIʤəlɑn/)"
-      },
+      "replacement": "[Aijalon](/ˈIʤəlɑn/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4658,10 +4636,8 @@
       "default_phonemes": "ˈAʤælən"
     },
     "Ammihud": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Ammihud](/ˈɑməhəd/)"
-      },
+      "replacement": "[Ammihud](/ˈɑməhəd/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4678,10 +4654,8 @@
       "default_phonemes": "ˈæməɹˌIt"
     },
     "Arphaxad": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Arphaxad](/ɑɹfˈæksəd/)"
-      },
+      "replacement": "[Arphaxad](/ɑɹfˈæksəd/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4689,10 +4663,8 @@
       "default_phonemes": "ˈɑɹfəksˌæd"
     },
     "Baanah": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Baanah](/bˌAˈɑnə/)"
-      },
+      "replacement": "[Baanah](/bˌAˈɑnə/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4700,10 +4672,8 @@
       "default_phonemes": "bˈɑnə"
     },
     "Belteshazzar": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Belteshazzar](/bˌɛltəʃˈAzəɹ/)"
-      },
+      "replacement": "[Belteshazzar](/bˌɛltəʃˈAzəɹ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4729,10 +4699,8 @@
       "default_phonemes": "bˈɛθjul"
     },
     "Caiaphas": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Caiaphas](/kˈIəfəs/)"
-      },
+      "replacement": "[Caiaphas](/kˈIəfəs/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4741,9 +4709,7 @@
     },
     "Cherethites": {
       "replacement": "[Cherethites](/kˈɛɹɪθˌIts/)",
-      "voice_overrides": {
-        "af_bella": "[Cherethites](/kˈɛɹɪθˌIts/)"
-      },
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4760,10 +4726,8 @@
       "default_phonemes": "kɔɹnˈiliəs"
     },
     "Dathan": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Dathan](/dˈAθən/)"
-      },
+      "replacement": "[Dathan](/dˈAθən/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4780,10 +4744,8 @@
       "default_phonemes": "ᵻlˈil"
     },
     "Elihu": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Elihu](/ilˈIhu/)"
-      },
+      "replacement": "[Elihu](/ilˈIhu/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4800,10 +4762,8 @@
       "default_phonemes": "əlˈɪzəbəθ"
     },
     "Er": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Er](/ˈɛɹ/)"
-      },
+      "replacement": "[Er](/ˈɛɹ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4820,10 +4780,8 @@
       "default_phonemes": "ˈɛzəɹ"
     },
     "Gerar": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Gerar](/ɡɛɹˈɑɹ/)"
-      },
+      "replacement": "[Gerar](/ɡɛɹˈɑɹ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4831,10 +4789,8 @@
       "default_phonemes": "ʤˈɛɹɑɹ"
     },
     "Gershon": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Gershon](/ɡˈɜɹʃɑn/)"
-      },
+      "replacement": "[Gershon](/ɡˈɜɹʃɑn/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4842,10 +4798,8 @@
       "default_phonemes": "ʤˈɜɹʃɑn"
     },
     "Gibeonites": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Gibeonites](/ɡˈɪbiənˌIts/)"
-      },
+      "replacement": "[Gibeonites](/ɡˈɪbiənˌIts/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4862,10 +4816,8 @@
       "default_phonemes": "hˈAdiz"
     },
     "Immer": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Immer](/ˈɪməɹ/)"
-      },
+      "replacement": "[Immer](/ˈɪməɹ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4873,10 +4825,8 @@
       "default_phonemes": "ɪməɹ"
     },
     "Jair": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Jair](/ʤˈAəɹ/)"
-      },
+      "replacement": "[Jair](/ʤˈAəɹ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4893,10 +4843,8 @@
       "default_phonemes": "ʤˈɛɹOhˌæm"
     },
     "Kadesh-barnea": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Kadesh-barnea](/kˌAdəʃbɑɹnˈiə/)"
-      },
+      "replacement": "[Kadesh-barnea](/kˌAdəʃbɑɹnˈiə/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4904,10 +4852,8 @@
       "default_phonemes": "kˈAdəʃbˈɑɹniə"
     },
     "Mamre": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Mamre](/mˈæmɹA/)"
-      },
+      "replacement": "[Mamre](/mˈæmɹA/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4924,10 +4870,8 @@
       "default_phonemes": "mˈidz"
     },
     "Midianite": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Midianite](/mˈɪdiənˌIt/)"
-      },
+      "replacement": "[Midianite](/mˈɪdiənˌIt/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4935,10 +4879,8 @@
       "default_phonemes": "mˌɪdɪˈænIt"
     },
     "Molech": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Molech](/mˈOlɛk/)"
-      },
+      "replacement": "[Molech](/mˈOlɛk/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -4982,10 +4924,8 @@
       "default_phonemes": "pˈædənˈæɹæm"
     },
     "Rehob": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Rehob](/ɹˈihɑb/)"
-      },
+      "replacement": "[Rehob](/ɹˈihɑb/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -5002,10 +4942,8 @@
       "default_phonemes": "ɹˈuᵊl"
     },
     "Sanballat": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Sanballat](/sˈænbˌælət/)"
-      },
+      "replacement": "[Sanballat](/sˈænbˌælət/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -5022,10 +4960,8 @@
       "default_phonemes": "ʃˈɔl"
     },
     "Shecaniah": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Shecaniah](/ʃˌɛkənˈIə/)"
-      },
+      "replacement": "[Shecaniah](/ʃˌɛkənˈIə/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -5060,10 +4996,8 @@
       "default_phonemes": "tˈAbəɹ"
     },
     "Topheth": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Topheth](/tˈOfəθ/)"
-      },
+      "replacement": "[Topheth](/tˈOfəθ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -5098,10 +5032,8 @@
       "default_phonemes": "zˈɪn"
     },
     "Zoar": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Zoar](/zˈOɑɹ/)"
-      },
+      "replacement": "[Zoar](/zˈOɑɹ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 10,
@@ -5136,10 +5068,8 @@
       "default_phonemes": "ədˈIə"
     },
     "Adar": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Adar](/ədˈɑɹ/)"
-      },
+      "replacement": "[Adar](/ədˈɑɹ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5165,10 +5095,8 @@
       "default_phonemes": "ˈænæk"
     },
     "Cephas": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Cephas](/sˈifəs/)"
-      },
+      "replacement": "[Cephas](/sˈifəs/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5185,10 +5113,8 @@
       "default_phonemes": "kˈʊʃIts"
     },
     "Dagon": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Dagon](/dˈAɡɑn/)"
-      },
+      "replacement": "[Dagon](/dˈAɡɑn/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5196,10 +5122,8 @@
       "default_phonemes": "dˈAɡˌɑn"
     },
     "Dibon": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Dibon](/dˈIbɑn/)"
-      },
+      "replacement": "[Dibon](/dˈIbɑn/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5225,10 +5149,8 @@
       "default_phonemes": "fˈilɪks"
     },
     "Gera": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Gera](/ɡˈAɹə/)"
-      },
+      "replacement": "[Gera](/ɡˈAɹə/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5236,10 +5158,8 @@
       "default_phonemes": "ɡˈAɹɑ"
     },
     "Gershonite": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Gershonite](/ɡˈɜɹʃənˌIt/)"
-      },
+      "replacement": "[Gershonite](/ɡˈɜɹʃənˌIt/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5247,10 +5167,8 @@
       "default_phonemes": "ʤˈɜɹʃənˌIt"
     },
     "Geshur": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Geshur](/ɡˈɛʃəɹ/)"
-      },
+      "replacement": "[Geshur](/ɡˈɛʃəɹ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5258,10 +5176,8 @@
       "default_phonemes": "ʤˈɛʃəɹ"
     },
     "Gileadite": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Gileadite](/ɡˈɪliədˌIt/)"
-      },
+      "replacement": "[Gileadite](/ɡˈɪliədˌIt/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5296,10 +5212,8 @@
       "default_phonemes": "hˈɔɹmə"
     },
     "Izhar": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Izhar](/ˈɪzhɑɹ/)"
-      },
+      "replacement": "[Izhar](/ˈɪzhɑɹ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5325,10 +5239,8 @@
       "default_phonemes": "ʤˌɛhOhˈɑnən"
     },
     "Jerahmeel": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Jerahmeel](/ʤˈɛɹəmˌil/)"
-      },
+      "replacement": "[Jerahmeel](/ʤˈɛɹəmˌil/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5336,10 +5248,8 @@
       "default_phonemes": "ʤˈɛɹɑmˌil"
     },
     "Jeush": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Jeush](/ʤˈAuʃ/)"
-      },
+      "replacement": "[Jeush](/ʤˈAuʃ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5356,10 +5266,8 @@
       "default_phonemes": "ʤˈObæb"
     },
     "Kiriath-arba": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Kiriath-arba](/kˌɪɹIəθˈɑɹbə/)"
-      },
+      "replacement": "[Kiriath-arba](/kˌɪɹIəθˈɑɹbə/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5412,10 +5320,8 @@
       "default_phonemes": "mˈɛɹɑɹɹˌIts"
     },
     "Meshech": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Meshech](/mˈiʃɛk/)"
-      },
+      "replacement": "[Meshech](/mˈiʃɛk/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,
@@ -5423,10 +5329,8 @@
       "default_phonemes": "mˈɛʃɛʧ"
     },
     "Nahash": {
-      "replacement": "",
-      "voice_overrides": {
-        "af_bella": "[Nahash](/nˈAhæʃ/)"
-      },
+      "replacement": "[Nahash](/nˈAhæʃ/)",
+      "voice_overrides": {},
       "status": "approved",
       "category": "proper_noun",
       "count": 9,

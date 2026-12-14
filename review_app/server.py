@@ -317,29 +317,54 @@ def sync_tester() -> FileResponse:
 
 @app.get("/api/rendered_chapters")
 def list_rendered_chapters() -> dict[str, Any]:
-    rows: list[dict[str, Any]] = []
+    rows: list[tuple[tuple[str, int, int, int], dict[str, Any]]] = []
     for tim_path in sorted(OUTPUT_DIR.rglob("*.timings.json")):
         rel_tim = tim_path.relative_to(OUTPUT_DIR)
         stem = tim_path.name[: -len(".timings.json")]
-        mp3_path = tim_path.with_name(f"{stem}.mp3")
-        wav_path = tim_path.with_name(f"{stem}.wav")
-        audio_path = mp3_path if mp3_path.exists() else (wav_path if wav_path.exists() else None)
+        audio_path = next(
+            (
+                cand
+                for ext in (".opus", ".mp3", ".m4a", ".wav")
+                if (cand := tim_path.with_name(f"{stem}{ext}")).exists()
+            ),
+            None,
+        )
         if audio_path is None:
             continue
         rel_aud = audio_path.relative_to(OUTPUT_DIR)
         try:
             meta = json.loads(tim_path.read_text(encoding="utf-8"))
-            label = f"{meta.get('voice', '')} · {meta.get('book_name', stem)} {meta.get('chapter', '')} ({audio_path.suffix.lstrip('.')})"
+            voice = str(meta.get("voice", ""))
+            book_num = int(meta.get("book_num", 999))
+            chapter = int(meta.get("chapter", 999))
+            mastering = meta.get("mastering") or {}
+            bit_rate = int(mastering.get("bit_rate") or 0)
+            target_br = mastering.get("target_bitrate")
+            if not target_br and bit_rate:
+                if 14000 <= bit_rate <= 19000:
+                    target_br = "16k"
+                elif 21000 <= bit_rate <= 27000:
+                    target_br = "24k"
+                else:
+                    target_br = f"{round(bit_rate / 1000)}k"
+            ext = audio_path.suffix.lstrip(".")
+            fmt_tag = f"{ext} {target_br}".strip() if target_br else ext
+            label = f"{voice} · {meta.get('book_name', stem)} {chapter} ({fmt_tag})"
         except Exception:
+            voice, book_num, chapter, bit_rate = "", 999, 999, 0
             label = str(rel_aud)
         rows.append(
-            {
-                "label": label,
-                "audio_url": f"/output/{rel_aud.as_posix()}",
-                "timings_url": f"/output/{rel_tim.as_posix()}",
-            }
+            (
+                (voice, book_num, chapter, bit_rate),
+                {
+                    "label": label,
+                    "audio_url": f"/output/{rel_aud.as_posix()}",
+                    "timings_url": f"/output/{rel_tim.as_posix()}",
+                },
+            )
         )
-    return {"chapters": rows}
+    rows.sort(key=lambda r: r[0])
+    return {"chapters": [r[1] for r in rows]}
 
 
 @app.get("/api/meta")

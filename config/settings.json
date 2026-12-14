@@ -5,7 +5,7 @@
   "speed": 0.95,
   "voices": [
     "af_bella",
-    "am_fenrir"
+    "am_liam"
   ],
   "primary_voice": "af_bella",
   "sample_rate": 24000,
@@ -20,9 +20,9 @@
     "clause": 0.05
   },
   "audio": {
-    "format": "mp3",
+    "format": "opus",
     "channels": 1,
-    "bitrate": "128k",
+    "bitrate": "16k",
     "target_lufs": -16.0
   },
   "paths": {

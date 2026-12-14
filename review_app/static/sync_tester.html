@@ -12,6 +12,9 @@
     .player-bar { position: sticky; top: 0.5rem; z-index: 10; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1rem; box-shadow: 0 4px 12px rgba(15,23,42,0.06); }
     audio { width: 100%; }
     .meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #475569; margin-top: 0.4rem; }
+    .speed-bar { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem; flex-wrap: wrap; }
+    .speed-btn { padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
+    .speed-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .verses { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem 1.25rem; }
     .verse-row { padding: 0.55rem 0.75rem; border-radius: 8px; cursor: pointer; transition: background 0.12s; display: grid; grid-template-columns: 72px 1fr 115px; gap: 0.75rem; align-items: baseline; }
     .verse-row:hover { background: #f1f5f9; }
@@ -31,6 +34,14 @@
 
   <div class="player-bar">
     <audio id="player" controls></audio>
+    <div class="speed-bar">
+      <span style="font-size:0.8rem;color:#64748b;font-weight:600;">Speed:</span>
+      <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+      <button type="button" class="speed-btn active" data-speed="1.0">1.0x</button>
+      <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+      <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+      <button type="button" class="speed-btn" data-speed="2.0">2.0x</button>
+    </div>
     <div class="meta">
       <span id="chapterMeta">—</span>
       <span id="timeMeta">0.000s</span>
@@ -50,14 +61,45 @@
     let chapters = [];
     let currentItems = [];
     let activeIdx = -1;
+    let currentSpeed = 1.0;
+    let currentChapterKey = "";
+
+    function escapeHtml(s) {
+      return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    }
+
+    document.querySelectorAll(".speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentSpeed = parseFloat(btn.dataset.speed);
+        player.playbackRate = currentSpeed;
+        document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
 
     function renderChapter(timings, audioUrl) {
+      const nextKey = `${timings.voice}|${timings.book_code}|${timings.chapter}`;
+      const sameChapter = nextKey === currentChapterKey;
+      const prevTime = sameChapter ? (player.currentTime || 0) : 0;
+      const wasPlaying = sameChapter && !player.paused && !player.ended;
+      currentChapterKey = nextKey;
+
       currentItems = timings.items || [];
       activeIdx = -1;
       player.src = audioUrl;
+      player.addEventListener("loadedmetadata", () => {
+        player.playbackRate = currentSpeed;
+        if (sameChapter && prevTime > 0) {
+          player.currentTime = Math.min(prevTime, player.duration || prevTime);
+        }
+        if (wasPlaying) player.play();
+      }, { once: true });
       const m = timings.mastering || {};
+      const fmtStr = m.format ? ` · ${m.format.toUpperCase()}` : "";
+      const brLabel = m.target_bitrate || (m.bit_rate ? `${Math.round(m.bit_rate / 1000)}k` : "");
+      const brStr = brLabel ? ` ${brLabel}` : "";
       const lufsStr = m.predicted_output_lufs != null ? ` · ~${m.predicted_output_lufs} LUFS` : "";
-      metaEl.textContent = `${timings.book_name} ${timings.chapter} (${timings.voice})${lufsStr}`;
+      metaEl.textContent = `${timings.book_name} ${timings.chapter} (${timings.voice}${fmtStr}${brStr}${lufsStr})`;
 
       versesEl.innerHTML = "";
       currentItems.forEach((it, idx) => {
@@ -68,11 +110,12 @@
         const textCls = it.type === "chapter_intro" ? "v-intro" : it.type === "superscription" ? "v-sup" : "";
         div.innerHTML = `
           <span class="v-num">${label}</span>
-          <span class="${textCls}">${it.text}</span>
+          <span class="${textCls}">${escapeHtml(it.text)}</span>
           <span class="v-time">${it.start.toFixed(3)}–${it.end.toFixed(3)}s</span>
         `;
         div.addEventListener("click", () => {
           player.currentTime = it.start + 0.005;
+          player.playbackRate = currentSpeed;
           player.play();
         });
         versesEl.appendChild(div);
@@ -126,11 +169,14 @@
       } catch {
         // Fallback when opened via static server inside output/
         chapters = [
-          { label: "af_bella · Ruth 1", audio_url: "af_bella/08_RUT/08_RUT_001.mp3", timings_url: "af_bella/08_RUT/08_RUT_001.timings.json" },
-          { label: "af_bella · Ruth 2", audio_url: "af_bella/08_RUT/08_RUT_002.mp3", timings_url: "af_bella/08_RUT/08_RUT_002.timings.json" },
-          { label: "af_bella · Ruth 3", audio_url: "af_bella/08_RUT/08_RUT_003.mp3", timings_url: "af_bella/08_RUT/08_RUT_003.timings.json" },
-          { label: "af_bella · Ruth 4", audio_url: "af_bella/08_RUT/08_RUT_004.mp3", timings_url: "af_bella/08_RUT/08_RUT_004.timings.json" },
-          { label: "af_bella · Philemon 1", audio_url: "af_bella/57_PHM/57_PHM_001.mp3", timings_url: "af_bella/57_PHM/57_PHM_001.timings.json" },
+          { label: "af_bella · Genesis 1 (opus)", audio_url: "af_bella/01_GEN/01_GEN_001.opus", timings_url: "af_bella/01_GEN/01_GEN_001.timings.json" },
+          { label: "af_bella · 1 Chronicles 1 (opus)", audio_url: "af_bella/13_1CH/13_1CH_001.opus", timings_url: "af_bella/13_1CH/13_1CH_001.timings.json" },
+          { label: "af_bella · Psalm 23 (opus)", audio_url: "af_bella/19_PSA/19_PSA_023.opus", timings_url: "af_bella/19_PSA/19_PSA_023.timings.json" },
+          { label: "af_bella · Romans 8 (opus)", audio_url: "af_bella/45_ROM/45_ROM_008.opus", timings_url: "af_bella/45_ROM/45_ROM_008.timings.json" },
+          { label: "am_liam · Genesis 1 (opus)", audio_url: "am_liam/01_GEN/01_GEN_001.opus", timings_url: "am_liam/01_GEN/01_GEN_001.timings.json" },
+          { label: "am_liam · 1 Chronicles 1 (opus)", audio_url: "am_liam/13_1CH/13_1CH_001.opus", timings_url: "am_liam/13_1CH/13_1CH_001.timings.json" },
+          { label: "am_liam · Psalm 23 (opus)", audio_url: "am_liam/19_PSA/19_PSA_023.opus", timings_url: "am_liam/19_PSA/19_PSA_023.timings.json" },
+          { label: "am_liam · Romans 8 (opus)", audio_url: "am_liam/45_ROM/45_ROM_008.opus", timings_url: "am_liam/45_ROM/45_ROM_008.timings.json" },
         ];
       }
       chapterSel.innerHTML = chapters.map((c, i) => `<option value="${i}">${c.label}</option>`).join("");

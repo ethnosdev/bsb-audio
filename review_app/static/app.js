@@ -45,7 +45,6 @@ const state = {
   wordSort: "count_desc",
   wordSearch: "",
   wordBook: "",
-  targetVoice: "both",
   inputMode: "ipa",
 
   homographs: [],
@@ -56,7 +55,6 @@ const state = {
   homoStatus: "all",
   homoBook: "",
   homoSearch: "",
-  homoTargetVoice: "both",
 
   playSeq: 0,
 };
@@ -208,13 +206,7 @@ function updateKokoroPreview() {
 }
 
 function loadEditorFromItem(item) {
-  const vo = item.voice_overrides || {};
-  let stored = "";
-  if (state.targetVoice === "both") {
-    stored = item.replacement || "";
-  } else {
-    stored = vo[state.targetVoice] || item.replacement || "";
-  }
+  const stored = item.replacement || "";
 
   const inp = document.getElementById("edPhonemeInput");
   const m = stored.match(INLINE_IPA_RE);
@@ -237,16 +229,6 @@ function setInputMode(mode, updatePreview = true) {
     b.classList.toggle("active", b.dataset.mode === mode);
   });
   if (updatePreview) updateKokoroPreview();
-}
-
-function setTargetVoice(voice) {
-  state.targetVoice = voice;
-  document.querySelectorAll("#targetVoiceGroup .seg-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.voice === voice);
-  });
-  if (state.selectedWord) {
-    loadEditorFromItem(state.selectedWord);
-  }
 }
 
 function applyWordFilters() {
@@ -394,7 +376,7 @@ async function saveCurrentWord(status, advanceNext) {
     body: JSON.stringify({
       word: item.word,
       replacement,
-      target_voice: state.targetVoice,
+      target_voice: "both",
       status,
     }),
   });
@@ -432,7 +414,7 @@ async function resetCurrentWord() {
   const res = await fetch("/api/words/reset", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ word: item.word, target_voice: state.targetVoice }),
+    body: JSON.stringify({ word: item.word, target_voice: "both" }),
   });
   const data = await res.json();
   Object.assign(item, data.entry);
@@ -648,11 +630,7 @@ function selectHomograph(idx) {
   }
   document.getElementById("hEdBadges").innerHTML = badges.join(" ");
 
-  const curVal =
-    state.homoTargetVoice === "both"
-      ? ov.replacement || ""
-      : (ov.voice_overrides || {})[state.homoTargetVoice] || ov.replacement || "";
-  document.getElementById("hEdCustomInput").value = curVal;
+  document.getElementById("hEdCustomInput").value = ov.replacement || "";
 
   const picksEl = document.getElementById("homoQuickPicks");
   picksEl.innerHTML = "";
@@ -689,7 +667,7 @@ async function saveHomograph(replacementVal, note, advance) {
       ref: h.ref,
       word: h.matched_word,
       replacement: replacementVal,
-      target_voice: state.homoTargetVoice,
+      target_voice: "both",
       status: replacementVal ? "approved" : "pending",
       note: note || "",
     }),
@@ -807,9 +785,6 @@ function bindEvents() {
     }
   });
 
-  document.querySelectorAll("#targetVoiceGroup .seg-btn").forEach((b) => {
-    b.addEventListener("click", () => setTargetVoice(b.dataset.voice));
-  });
   document.querySelectorAll("#inputModeGroup .seg-btn").forEach((b) => {
     b.addEventListener("click", () => setInputMode(b.dataset.mode, true));
   });
@@ -871,15 +846,6 @@ function bindEvents() {
     state.homoSearch = e.target.value;
     applyHomoFilters();
     closeHomograph();
-  });
-  document.querySelectorAll("#homoTargetVoiceGroup .seg-btn").forEach((b) => {
-    b.addEventListener("click", () => {
-      state.homoTargetVoice = b.dataset.voice;
-      document.querySelectorAll("#homoTargetVoiceGroup .seg-btn").forEach((x) =>
-        x.classList.toggle("active", x.dataset.voice === state.homoTargetVoice)
-      );
-      if (state.selectedHomoIdx !== null) selectHomograph(state.selectedHomoIdx);
-    });
   });
 
   const homoWordPayload = () => {
@@ -1045,7 +1011,6 @@ function bindEvents() {
 }
 
 function applyMaleVoice(newMale) {
-  const prevMale = state.maleVoice;
   state.maleVoice = newMale;
   localStorage.setItem("bsb_male_voice", newMale);
 
@@ -1055,21 +1020,6 @@ function applyMaleVoice(newMale) {
   document.getElementById("btnPlayVerseFenrir").textContent = newMale;
   document.getElementById("btnHomoWordFenrir").textContent = newMale;
   document.getElementById("btnHomoFenrir").textContent = newMale;
-
-  const tMale = document.getElementById("btnTargetMale");
-  tMale.dataset.voice = newMale;
-  tMale.textContent = `${newMale} only`;
-  if (state.targetVoice === prevMale) {
-    setTargetVoice(newMale);
-  }
-
-  const hMale = document.getElementById("btnHomoTargetMale");
-  hMale.dataset.voice = newMale;
-  hMale.textContent = `${newMale} only`;
-  if (state.homoTargetVoice === prevMale) {
-    state.homoTargetVoice = newMale;
-    if (state.selectedHomoIdx !== null) selectHomograph(state.selectedHomoIdx);
-  }
 }
 
 async function init() {

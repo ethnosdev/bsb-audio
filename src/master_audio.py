@@ -1,4 +1,4 @@
-"""Two-pass EBU R128 loudness normalization, MP3 encoding, and ID3 tagging."""
+"""Two-pass EBU R128 loudness normalization, audio encoding (Opus/MP3), and metadata tagging."""
 
 from __future__ import annotations
 
@@ -31,8 +31,8 @@ def measure_loudness(
     return json.loads(match.group(0))
 
 
-def probe_mp3(mp3_path: Path) -> dict[str, Any]:
-    """Return ffprobe format + stream metadata for an MP3 file."""
+def probe_audio(audio_path: Path) -> dict[str, Any]:
+    """Return ffprobe format + stream metadata for an audio file."""
     proc = subprocess.run(
         [
             "ffprobe",
@@ -42,7 +42,7 @@ def probe_mp3(mp3_path: Path) -> dict[str, Any]:
             "json",
             "-show_format",
             "-show_streams",
-            str(mp3_path),
+            str(audio_path),
         ],
         capture_output=True,
         text=True,
@@ -51,19 +51,26 @@ def probe_mp3(mp3_path: Path) -> dict[str, Any]:
     return json.loads(proc.stdout)
 
 
-def master_wav_to_mp3(
+def probe_mp3(mp3_path: Path) -> dict[str, Any]:
+    """Backward-compatible alias for probe_audio."""
+    return probe_audio(mp3_path)
+
+
+def master_wav_to_audio(
     wav_path: Path,
-    mp3_path: Path,
+    out_path: Path,
     book_name: str,
     chapter: int,
     voice: str,
+    audio_format: str = "opus",
     sample_rate: int = 24000,
-    bitrate: str = "128k",
+    bitrate: str = "16k",
     target_lufs: float = -16.0,
     true_peak: float = -1.0,
     lra: float = 11.0,
 ) -> dict[str, Any]:
-    """Master a 24 kHz WAV into a loudness-normalized mono 128 kbps MP3 with ID3 tags."""
+    """Master a 24 kHz WAV into loudness-normalized mono Opus or MP3 with metadata tags."""
+    fmt = audio_format.lower().lstrip(".")
     stats = measure_loudness(
         wav_path, target_lufs=target_lufs, true_peak=true_peak, lra=lra
     )
@@ -74,8 +81,37 @@ def master_wav_to_mp3(
         f"offset={stats['target_offset']}"
     )
 
-    mp3_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_mp3 = mp3_path.with_suffix(".tmp.mp3")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = out_path.with_name(f"{out_path.stem}.tmp.{fmt}")
+
+    if fmt == "opus":
+        codec_args = [
+            "-ar",
+            "48000",
+            "-ac",
+            "1",
+            "-c:a",
+            "libopus",
+            "-b:a",
+            bitrate,
+            "-application",
+            "voip",
+        ]
+    elif fmt == "mp3":
+        codec_args = [
+            "-ar",
+            str(sample_rate),
+            "-ac",
+            "1",
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            bitrate,
+            "-id3v2_version",
+            "3",
+        ]
+    else:
+        raise ValueError(f"Unsupported audio_format: {audio_format}")
 
     cmd = [
         "ffmpeg",
@@ -85,16 +121,7 @@ def master_wav_to_mp3(
         str(wav_path),
         "-af",
         af2,
-        "-ar",
-        str(sample_rate),
-        "-ac",
-        "1",
-        "-c:a",
-        "libmp3lame",
-        "-b:a",
-        bitrate,
-        "-id3v2_version",
-        "3",
+        *codec_args,
         "-metadata",
         f"title={book_name} {chapter}",
         "-metadata",
@@ -109,18 +136,54 @@ def master_wav_to_mp3(
         "genre=Audiobook",
         "-metadata",
         "comment=CC0 1.0 Universal (Public Domain) - Berean Standard Bible; AI-generated narration via Kokoro-82M.",
-        str(tmp_mp3),
+        str(tmp_path),
     ]
     subprocess.run(cmd, capture_output=True, text=True, check=True)
-    tmp_mp3.replace(mp3_path)
+    tmp_path.replace(out_path)
 
-    probe = probe_mp3(mp3_path)
+    probe = probe_audio(out_path)
+    fmt_info = probe["format"]
+    stream0 = probe["streams"][0]
+    tags: dict[str, Any] = {}
+    tags.update(fmt_info.get("tags") or {})
+    tags.update(stream0.get("tags") or {})
+    dur = float(fmt_info["duration"])
     return {
+        "audio_format": fmt,
         "input_lufs": float(stats["input_i"]),
         "predicted_output_lufs": float(stats["output_i"]),
-        "mp3_duration": float(probe["format"]["duration"]),
-        "bit_rate": int(probe["format"]["bit_rate"]),
-        "channels": int(probe["streams"][0]["channels"]),
-        "sample_rate": int(probe["streams"][0]["sample_rate"]),
-        "tags": probe["format"].get("tags", {}),
+        "audio_duration": dur,
+        "mp3_duration": dur,
+        "bit_rate": int(fmt_info["bit_rate"]),
+        "channels": int(stream0["channels"]),
+        "sample_rate": int(stream0["sample_rate"]),
+        "tags": tags,
     }
+
+
+def master_wav_to_mp3(
+    wav_path: Path,
+    mp3_path: Path,
+    book_name: str,
+    chapter: int,
+    voice: str,
+    sample_rate: int = 24000,
+    bitrate: str = "128k",
+    target_lufs: float = -16.0,
+    true_peak: float = -1.0,
+    lra: float = 11.0,
+) -> dict[str, Any]:
+    """Backward-compatible wrapper for MP3 mastering."""
+    return master_wav_to_audio(
+        wav_path=wav_path,
+        out_path=mp3_path,
+        book_name=book_name,
+        chapter=chapter,
+        voice=voice,
+        audio_format="mp3",
+        sample_rate=sample_rate,
+        bitrate=bitrate,
+        target_lufs=target_lufs,
+        true_peak=true_peak,
+        lra=lra,
+    )
