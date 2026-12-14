@@ -252,8 +252,11 @@ class AppState:
 STATE = AppState()
 # MLX requires model load and inference calls to run on the same thread.
 TTS_EXECUTOR = ThreadPoolExecutor(max_workers=1, thread_name_prefix="kokoro-mlx")
+OUTPUT_DIR = ROOT_DIR / "output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 app = FastAPI(title="BSB Pronunciation Review Studio")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+app.mount("/output", StaticFiles(directory=str(OUTPUT_DIR)), name="output")
 
 
 class SavePronunciationReq(BaseModel):
@@ -305,6 +308,38 @@ def _shutdown() -> None:
 @app.get("/")
 def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/sync")
+def sync_tester() -> FileResponse:
+    return FileResponse(STATIC_DIR / "sync_tester.html")
+
+
+@app.get("/api/rendered_chapters")
+def list_rendered_chapters() -> dict[str, Any]:
+    rows: list[dict[str, Any]] = []
+    for tim_path in sorted(OUTPUT_DIR.rglob("*.timings.json")):
+        rel_tim = tim_path.relative_to(OUTPUT_DIR)
+        stem = tim_path.name[: -len(".timings.json")]
+        mp3_path = tim_path.with_name(f"{stem}.mp3")
+        wav_path = tim_path.with_name(f"{stem}.wav")
+        audio_path = mp3_path if mp3_path.exists() else (wav_path if wav_path.exists() else None)
+        if audio_path is None:
+            continue
+        rel_aud = audio_path.relative_to(OUTPUT_DIR)
+        try:
+            meta = json.loads(tim_path.read_text(encoding="utf-8"))
+            label = f"{meta.get('voice', '')} · {meta.get('book_name', stem)} {meta.get('chapter', '')} ({audio_path.suffix.lstrip('.')})"
+        except Exception:
+            label = str(rel_aud)
+        rows.append(
+            {
+                "label": label,
+                "audio_url": f"/output/{rel_aud.as_posix()}",
+                "timings_url": f"/output/{rel_tim.as_posix()}",
+            }
+        )
+    return {"chapters": rows}
 
 
 @app.get("/api/meta")

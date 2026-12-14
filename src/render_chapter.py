@@ -20,6 +20,7 @@ if str(SRC_DIR) not in sys.path:
 
 from books import BOOKS_BY_CODE  # noqa: E402
 from chunking import SpeechChunk, build_chapter_chunks  # noqa: E402
+from master_audio import master_wav_to_mp3  # noqa: E402
 from pronunciation_resolver import PronunciationResolver  # noqa: E402
 
 ROOT_DIR = SRC_DIR.parent
@@ -32,6 +33,8 @@ GOLDEN_CHAPTERS = [
     ("PSA", 23),
     ("ROM", 8),
 ]
+
+PILOT_BOOKS = ["RUT", "PHM"]
 
 
 def _map_tokens_to_verses(
@@ -248,14 +251,71 @@ def render_chapter(
     return timings_payload
 
 
+def render_chapter_mastered(
+    pipeline: Any,
+    book_data: dict[str, Any],
+    chapter_data: dict[str, Any],
+    resolver: PronunciationResolver,
+    settings: dict[str, Any],
+    voice: str,
+    out_mp3_path: Path,
+    out_timings_path: Path,
+    keep_wav: bool = False,
+) -> dict[str, Any]:
+    """Render chapter to WAV, normalize & encode to mono 128k MP3 with ID3 tags."""
+    wav_path = out_mp3_path.with_suffix(".tmp.wav") if not keep_wav else out_mp3_path.with_suffix(".wav")
+    timings = render_chapter(
+        pipeline=pipeline,
+        book_data=book_data,
+        chapter_data=chapter_data,
+        resolver=resolver,
+        settings=settings,
+        voice=voice,
+        out_wav_path=wav_path,
+        out_timings_path=out_timings_path,
+    )
+    audio_cfg = settings.get("audio", {})
+    master_info = master_wav_to_mp3(
+        wav_path=wav_path,
+        mp3_path=out_mp3_path,
+        book_name=book_data["book_name"],
+        chapter=int(chapter_data["chapter"]),
+        voice=voice,
+        sample_rate=int(settings.get("sample_rate", 24000)),
+        bitrate=str(audio_cfg.get("bitrate", "128k")),
+        target_lufs=float(audio_cfg.get("target_lufs", -16.0)),
+    )
+    if not keep_wav and wav_path.exists():
+        wav_path.unlink()
+
+    timings["audio_file"] = out_mp3_path.name
+    timings["mp3_duration"] = round(master_info["mp3_duration"], 3)
+    timings["mastering"] = {
+        "target_lufs": float(audio_cfg.get("target_lufs", -16.0)),
+        "input_lufs": master_info["input_lufs"],
+        "predicted_output_lufs": master_info["predicted_output_lufs"],
+        "bit_rate": master_info["bit_rate"],
+        "channels": master_info["channels"],
+        "sample_rate": master_info["sample_rate"],
+    }
+    out_timings_path.write_text(
+        json.dumps(timings, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    return timings
+
+
 def main() -> None:
-    """CLI entrypoint to render golden chapters or a specified chapter."""
+    """CLI entrypoint to render golden chapters, pilot books, or a specific book/chapter."""
     parser = argparse.ArgumentParser(description="Render BSB chapters with Kokoro-82M.")
     parser.add_argument("--golden", action="store_true", help="Render the 5 golden test chapters.")
-    parser.add_argument("--book", type=str, help="Book code, e.g. GEN, PSA, 1CH.")
-    parser.add_argument("--chapter", type=int, help="Chapter number.")
+    parser.add_argument("--pilot", action="store_true", help="Render Stage 4 pilot (Ruth & Philemon).")
+    parser.add_argument("--book", type=str, help="Book code, e.g. GEN, PSA, RUT, PHM.")
+    parser.add_argument("--chapter", type=int, help="Optional chapter number (omit for full book).")
     parser.add_argument("--voice", type=str, help="Kokoro voice ID (defaults to settings primary_voice).")
     parser.add_argument("--out-dir", type=str, help="Optional output base directory.")
+    parser.add_argument("--format", choices=["mp3", "wav"], default=None, help="Output format (default: mp3, or wav for --golden).")
+    parser.add_argument("--keep-wav", action="store_true", help="Keep intermediate WAV alongside MP3.")
     args = parser.parse_args()
 
     settings = json.loads(DEFAULT_SETTINGS_PATH.read_text(encoding="utf-8"))
@@ -271,22 +331,31 @@ def main() -> None:
     targets: list[tuple[str, int]] = []
     if args.golden:
         targets = list(GOLDEN_CHAPTERS)
-    elif args.book and args.chapter:
-        targets = [(args.book.upper(), args.chapter)]
+    elif args.pilot:
+        for code in PILOT_BOOKS:
+            for c in by_code[code]["chapters"]:
+                targets.append((code, int(c["chapter"])))
+    elif args.book:
+        code = args.book.upper()
+        if args.chapter:
+            targets = [(code, args.chapter)]
+        else:
+            targets = [(code, int(c["chapter"])) for c in by_code[code]["chapters"]]
     else:
-        parser.error("Specify either --golden or both --book and --chapter.")
+        parser.error("Specify --golden, --pilot, or --book.")
 
-    print(f"Loading model {settings['model_id']} for voice={voice}...")
+    out_fmt = args.format or ("wav" if args.golden else "mp3")
+
+    print(f"Loading model {settings['model_id']} for voice={voice} ({len(targets)} chapters, format={out_fmt})...")
     model = load_model(settings["model_id"])
     pipeline = model._get_pipeline(settings["lang_code"])
 
-    out_base = (
-        Path(args.out_dir)
-        if args.out_dir
-        else ROOT_DIR / settings["paths"]["output_dir"] / ("golden" if args.golden else voice) / voice
-        if args.golden
-        else ROOT_DIR / settings["paths"]["output_dir"] / voice
-    )
+    if args.out_dir:
+        out_base = Path(args.out_dir)
+    elif args.golden:
+        out_base = ROOT_DIR / settings["paths"]["output_dir"] / "golden" / voice
+    else:
+        out_base = ROOT_DIR / settings["paths"]["output_dir"] / voice
 
     for code, chap_num in targets:
         book_data = by_code[code]
@@ -294,27 +363,43 @@ def main() -> None:
         chap_data = next(c for c in book_data["chapters"] if c["chapter"] == chap_num)
         stem = book_meta.chapter_filename_stem(chap_num)
 
-        if args.golden:
-            wav_path = out_base / f"{stem}.wav"
-            timings_path = out_base / f"{stem}.timings.json"
-        else:
-            wav_path = out_base / book_meta.folder_name / f"{stem}.wav"
-            timings_path = out_base / book_meta.folder_name / f"{stem}.timings.json"
+        chapter_dir = out_base if args.golden else (out_base / book_meta.folder_name)
+        timings_path = chapter_dir / f"{stem}.timings.json"
 
-        payload = render_chapter(
-            pipeline=pipeline,
-            book_data=book_data,
-            chapter_data=chap_data,
-            resolver=resolver,
-            settings=settings,
-            voice=voice,
-            out_wav_path=wav_path,
-            out_timings_path=timings_path,
-        )
-        print(
-            f"Rendered {code} {chap_num}: {wav_path.name} "
-            f"({payload['duration']:.2f}s, {len(payload['items'])} timed items)"
-        )
+        if out_fmt == "wav":
+            wav_path = chapter_dir / f"{stem}.wav"
+            payload = render_chapter(
+                pipeline=pipeline,
+                book_data=book_data,
+                chapter_data=chap_data,
+                resolver=resolver,
+                settings=settings,
+                voice=voice,
+                out_wav_path=wav_path,
+                out_timings_path=timings_path,
+            )
+            print(
+                f"Rendered {code} {chap_num}: {wav_path.name} "
+                f"({payload['duration']:.2f}s, {len(payload['items'])} timed items)"
+            )
+        else:
+            mp3_path = chapter_dir / f"{stem}.mp3"
+            payload = render_chapter_mastered(
+                pipeline=pipeline,
+                book_data=book_data,
+                chapter_data=chap_data,
+                resolver=resolver,
+                settings=settings,
+                voice=voice,
+                out_mp3_path=mp3_path,
+                out_timings_path=timings_path,
+                keep_wav=args.keep_wav,
+            )
+            print(
+                f"Mastered {code} {chap_num}: {mp3_path.name} "
+                f"(dur={payload['mp3_duration']:.2f}s, pred_lufs={payload['mastering']['predicted_output_lufs']}, "
+                f"{len(payload['items'])} timed items)"
+            )
 
 
 if __name__ == "__main__":

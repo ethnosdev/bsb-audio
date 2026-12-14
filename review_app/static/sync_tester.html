@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BSB Live Verse-Sync Tester</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; color: #0f172a; background: #f8fafc; }
+    header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; background: #fff; padding: 1rem 1.2rem; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 1rem; }
+    h1 { font-size: 1.15rem; margin: 0; }
+    select, input[type="file"] { padding: 0.4rem 0.6rem; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; }
+    .player-bar { position: sticky; top: 0.5rem; z-index: 10; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1rem; box-shadow: 0 4px 12px rgba(15,23,42,0.06); }
+    audio { width: 100%; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: #475569; margin-top: 0.4rem; }
+    .verses { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem 1.25rem; }
+    .verse-row { padding: 0.55rem 0.75rem; border-radius: 8px; cursor: pointer; transition: background 0.12s; display: grid; grid-template-columns: 72px 1fr 115px; gap: 0.75rem; align-items: baseline; }
+    .verse-row:hover { background: #f1f5f9; }
+    .verse-row.active { background: #fef08a; font-weight: 500; }
+    .v-num { font-size: 0.8rem; font-weight: 700; color: #1d4ed8; }
+    .v-time { font-family: ui-monospace, Menlo, monospace; font-size: 0.76rem; color: #64748b; text-align: right; }
+    .v-intro { font-weight: 700; color: #0f766e; }
+    .v-sup { font-style: italic; color: #475569; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BSB Live Verse-Sync Tester</h1>
+    <select id="chapterSelect"></select>
+    <span id="statusText" style="font-size:0.82rem;color:#64748b;margin-left:auto;">Loading chapters...</span>
+  </header>
+
+  <div class="player-bar">
+    <audio id="player" controls></audio>
+    <div class="meta">
+      <span id="chapterMeta">—</span>
+      <span id="timeMeta">0.000s</span>
+    </div>
+  </div>
+
+  <div class="verses" id="versesContainer"></div>
+
+  <script>
+    const player = document.getElementById("player");
+    const chapterSel = document.getElementById("chapterSelect");
+    const versesEl = document.getElementById("versesContainer");
+    const statusEl = document.getElementById("statusText");
+    const metaEl = document.getElementById("chapterMeta");
+    const timeEl = document.getElementById("timeMeta");
+
+    let chapters = [];
+    let currentItems = [];
+    let activeIdx = -1;
+
+    function renderChapter(timings, audioUrl) {
+      currentItems = timings.items || [];
+      activeIdx = -1;
+      player.src = audioUrl;
+      const m = timings.mastering || {};
+      const lufsStr = m.predicted_output_lufs != null ? ` · ~${m.predicted_output_lufs} LUFS` : "";
+      metaEl.textContent = `${timings.book_name} ${timings.chapter} (${timings.voice})${lufsStr}`;
+
+      versesEl.innerHTML = "";
+      currentItems.forEach((it, idx) => {
+        const div = document.createElement("div");
+        div.className = "verse-row";
+        div.dataset.idx = idx;
+        const label = it.type === "chapter_intro" ? "Intro" : it.type === "superscription" ? "Title" : it.type === "postscript" ? "Post" : `v.${it.verse}`;
+        const textCls = it.type === "chapter_intro" ? "v-intro" : it.type === "superscription" ? "v-sup" : "";
+        div.innerHTML = `
+          <span class="v-num">${label}</span>
+          <span class="${textCls}">${it.text}</span>
+          <span class="v-time">${it.start.toFixed(3)}–${it.end.toFixed(3)}s</span>
+        `;
+        div.addEventListener("click", () => {
+          player.currentTime = it.start + 0.005;
+          player.play();
+        });
+        versesEl.appendChild(div);
+      });
+    }
+
+    function updateHighlight() {
+      const t = player.currentTime;
+      timeEl.textContent = `${t.toFixed(3)}s / ${(player.duration || 0).toFixed(3)}s`;
+      let found = -1;
+      for (let i = 0; i < currentItems.length; i++) {
+        if (t >= currentItems[i].start && t <= currentItems[i].end) {
+          found = i;
+          break;
+        }
+        if (t > currentItems[i].end) found = i;
+      }
+      if (found !== activeIdx) {
+        if (activeIdx >= 0) versesEl.children[activeIdx]?.classList.remove("active");
+        activeIdx = found;
+        if (activeIdx >= 0) {
+          const el = versesEl.children[activeIdx];
+          el?.classList.add("active");
+          el?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      }
+      if (!player.paused && !player.ended) {
+        requestAnimationFrame(updateHighlight);
+      }
+    }
+
+    player.addEventListener("play", () => requestAnimationFrame(updateHighlight));
+    player.addEventListener("seeked", updateHighlight);
+    player.addEventListener("timeupdate", updateHighlight);
+
+    async function loadSelected() {
+      const idx = Number(chapterSel.value);
+      const ch = chapters[idx];
+      if (!ch) return;
+      const res = await fetch(ch.timings_url);
+      const timings = await res.json();
+      renderChapter(timings, ch.audio_url);
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("/api/rendered_chapters");
+        if (!res.ok) throw new Error("No API");
+        const data = await res.json();
+        chapters = data.chapters || [];
+      } catch {
+        // Fallback when opened via static server inside output/
+        chapters = [
+          { label: "af_bella · Ruth 1", audio_url: "af_bella/08_RUT/08_RUT_001.mp3", timings_url: "af_bella/08_RUT/08_RUT_001.timings.json" },
+          { label: "af_bella · Ruth 2", audio_url: "af_bella/08_RUT/08_RUT_002.mp3", timings_url: "af_bella/08_RUT/08_RUT_002.timings.json" },
+          { label: "af_bella · Ruth 3", audio_url: "af_bella/08_RUT/08_RUT_003.mp3", timings_url: "af_bella/08_RUT/08_RUT_003.timings.json" },
+          { label: "af_bella · Ruth 4", audio_url: "af_bella/08_RUT/08_RUT_004.mp3", timings_url: "af_bella/08_RUT/08_RUT_004.timings.json" },
+          { label: "af_bella · Philemon 1", audio_url: "af_bella/57_PHM/57_PHM_001.mp3", timings_url: "af_bella/57_PHM/57_PHM_001.timings.json" },
+        ];
+      }
+      chapterSel.innerHTML = chapters.map((c, i) => `<option value="${i}">${c.label}</option>`).join("");
+      statusEl.textContent = `${chapters.length} rendered chapters found (click any verse to seek)`;
+      chapterSel.addEventListener("change", loadSelected);
+      if (chapters.length) loadSelected();
+    }
+
+    init();
+  </script>
+</body>
+</html>
