@@ -149,29 +149,43 @@
         </div>
       </div>
 
-      <div class="workspace">
-        <aside class="word-list" id="homoList"></aside>
+      <div class="workspace homo-workspace" id="homoWorkspace">
+        <aside class="word-list homo-list" id="homoList"></aside>
 
-        <section class="editor-pane" id="homoEditorPane">
-          <div class="empty-state" id="homoEmptyState">Select a homograph occurrence to review.</div>
+        <section class="editor-pane homo-editor-pane" id="homoEditorPane">
+          <div class="empty-state" id="homoEmptyState">Click any row to inspect the full verse and edit its pronunciation.</div>
           <div id="homoEditorContent" class="hidden">
             <div class="word-header">
               <div>
                 <h2 id="hEdTitle">—</h2>
                 <div class="badges" id="hEdBadges"></div>
               </div>
-              <div class="play-group">
-                <span class="group-label">Play Full Verse:</span>
-                <button class="btn btn-play" id="btnHomoBella">af_bella</button>
-                <button class="btn btn-play" id="btnHomoFenrir">am_fenrir</button>
-                <button class="btn btn-play-both" id="btnHomoBoth">Play Both</button>
+              <div class="homo-nav-actions">
+                <button class="btn btn-ghost" id="btnHomoPrev" type="button" title="Previous verse">↑ Prev</button>
+                <button class="btn btn-ghost" id="btnHomoNext" type="button" title="Next verse">↓ Next</button>
+                <button class="btn btn-ghost" id="btnHomoClose" type="button" title="Close detail panel (Esc)">✕ Close</button>
               </div>
             </div>
 
             <div class="samples-box">
+              <div class="samples-header">
+                <h3>Full Verse</h3>
+                <div class="play-group ml-auto">
+                  <span class="group-label">Play Word:</span>
+                  <button class="btn btn-play" id="btnHomoWordBella">af_bella</button>
+                  <button class="btn btn-play" id="btnHomoWordFenrir">am_fenrir</button>
+                  <button class="btn btn-play-both" id="btnHomoWordBoth">Play Both</button>
+                </div>
+              </div>
               <p class="sample-text" id="hEdVerseText"></p>
-              <div class="preview-meta">
+              <div class="preview-meta" style="margin-top: 0.65rem; margin-bottom: 0;">
                 <span>Misaki context prediction for <strong id="hEdWord"></strong>: <code id="hEdPred">—</code></span>
+                <div class="play-group ml-auto">
+                  <span class="group-label">Play Full Verse:</span>
+                  <button class="btn btn-play" id="btnHomoBella">af_bella</button>
+                  <button class="btn btn-play" id="btnHomoFenrir">am_fenrir</button>
+                  <button class="btn btn-play-both" id="btnHomoBoth">Play Both</button>
+                </div>
               </div>
             </div>
 
@@ -186,11 +200,15 @@
               </div>
               <div class="quick-picks" id="homoQuickPicks"></div>
               <div class="input-row">
-                <input type="text" id="hEdCustomInput" class="mono-input" placeholder="Custom override e.g. [bow](/bˈW/) or plain text..." />
+                <input type="text" id="hEdCustomInput" class="mono-input" spellcheck="false" autocomplete="off" placeholder="Custom override e.g. [bow](/bˈW/) or plain text..." />
               </div>
+              <div class="ipa-bar" id="homoIpaBar"></div>
               <div class="action-row">
-                <button class="btn btn-primary" id="btnHomoSave">Save &amp; Next</button>
+                <button class="btn btn-primary" id="btnHomoSave">Save &amp; Next (Enter)</button>
                 <button class="btn btn-ghost" id="btnHomoClear">Clear Override</button>
+              </div>
+              <div class="shortcut-hint">
+                Shortcuts: <kbd>Space</kbd> Play Word &middot; <kbd>Shift+Space</kbd> Play Full Verse &middot; <kbd>Enter</kbd> Save &amp; Next &middot; <kbd>Esc</kbd> Close &middot; <kbd>Ctrl+key</kbd> Insert IPA symbol
               </div>
             </div>
           </div>

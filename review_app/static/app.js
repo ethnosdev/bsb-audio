@@ -50,7 +50,7 @@ const state = {
 
   homographs: [],
   filteredHomographs: [],
-  selectedHomoIdx: 0,
+  selectedHomoIdx: null,
   homoLemma: "",
   homoPred: "",
   homoStatus: "all",
@@ -144,8 +144,9 @@ function updateProgressStats() {
     `Approved: ${approved}/${total} · Edited: ${edited} · Pending: ${pending} · Espeak Pending: ${espeakPending}`;
 }
 
-function buildIpaBar() {
-  const bar = document.getElementById("ipaBar");
+function buildIpaBar(barId = "ipaBar", targetInputId = "edPhonemeInput") {
+  const bar = document.getElementById(barId);
+  if (!bar) return;
   bar.innerHTML = "";
   for (const b of IPA_BUTTONS) {
     const btn = document.createElement("button");
@@ -153,7 +154,7 @@ function buildIpaBar() {
     btn.className = "ipa-btn";
     btn.title = b.key ? `Insert ${b.sym} (Ctrl+${b.key.toUpperCase()})` : `Type Shift+${b.sym}`;
     btn.innerHTML = `<span class="ipa-sym">${escapeHtml(b.sym)}</span><span class="ipa-hint">${escapeHtml(b.hint)}</span><span class="ipa-key">${escapeHtml(b.keyLabel)}</span>`;
-    btn.addEventListener("click", () => insertAtCursor(b.sym));
+    btn.addEventListener("click", () => insertAtCursor(b.sym, targetInputId));
     bar.appendChild(btn);
   }
 }
@@ -518,41 +519,116 @@ function applyHomoFilters() {
   renderHomoList();
 }
 
+function extractKwic(text, target, contextWords = 5) {
+  const esc = target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const reExact = new RegExp(`(?<![A-Za-z0-9_-])(${esc}(?:[’'][sS])?)(?![A-Za-z0-9_-])`);
+  const reFold = new RegExp(`(?<![A-Za-z0-9_-])(${esc}(?:[’'][sS])?)(?![A-Za-z0-9_-])`, "i");
+  const m = reExact.exec(text) || reFold.exec(text);
+  if (!m) {
+    return {
+      before: "",
+      tokenPrefix: "",
+      match: target,
+      tokenSuffix: "",
+      after: text.slice(0, 70) + (text.length > 70 ? " …" : ""),
+    };
+  }
+
+  const matchStart = m.index;
+  const matchEnd = matchStart + m[1].length;
+  const tokens = [];
+  for (const tm of text.matchAll(/\S+/g)) {
+    tokens.push({
+      word: tm[0],
+      start: tm.index,
+      end: tm.index + tm[0].length,
+    });
+  }
+
+  let tokIdx = tokens.findIndex((t) => matchStart >= t.start && matchStart < t.end);
+  if (tokIdx === -1) tokIdx = 0;
+
+  const targetTok = tokens[tokIdx];
+  const relStart = Math.max(0, matchStart - targetTok.start);
+  const relEnd = Math.min(targetTok.word.length, matchEnd - targetTok.start);
+  const tokenPrefix = targetTok.word.slice(0, relStart);
+  const match = targetTok.word.slice(relStart, relEnd);
+  const tokenSuffix = targetTok.word.slice(relEnd);
+
+  const beforeStartIdx = Math.max(0, tokIdx - contextWords);
+  const beforeSlice = tokens.slice(beforeStartIdx, tokIdx).map((t) => t.word);
+  const before = (beforeStartIdx > 0 ? "… " : "") + beforeSlice.join(" ");
+
+  const afterEndIdx = Math.min(tokens.length, tokIdx + 1 + contextWords);
+  const afterSlice = tokens.slice(tokIdx + 1, afterEndIdx).map((t) => t.word);
+  const after = afterSlice.join(" ") + (afterEndIdx < tokens.length ? " …" : "");
+
+  return { before, tokenPrefix, match, tokenSuffix, after };
+}
+
+function getHomoDisplayIpa(h) {
+  const ov = h.override || {};
+  const vo = ov.voice_overrides || {};
+  const raw =
+    ov.replacement ||
+    vo[state.femaleVoice] ||
+    vo[state.maleVoice] ||
+    Object.values(vo).find(Boolean) ||
+    "";
+  if (raw) {
+    const m = raw.trim().match(INLINE_IPA_RE);
+    return { text: m ? m[2] : raw.trim(), overridden: true };
+  }
+  return { text: h.predicted_phonemes || "—", overridden: false };
+}
+
 function renderHomoList() {
   const listEl = document.getElementById("homoList");
   listEl.innerHTML = "";
-  const slice = state.filteredHomographs.slice(0, 400);
-  slice.forEach((h, idx) => {
+  const frag = document.createDocumentFragment();
+  state.filteredHomographs.forEach((h, idx) => {
     const div = document.createElement("div");
-    div.className = "list-item" + (idx === state.selectedHomoIdx ? " active" : "");
+    div.className = "homo-row" + (idx === state.selectedHomoIdx ? " active" : "");
+    div.dataset.idx = String(idx);
     const hasOv = Boolean(
       h.override &&
         (h.override.replacement ||
           Object.values(h.override.voice_overrides || {}).some(Boolean))
     );
-    const badge = hasOv
-      ? `<span class="badge badge-edited">overridden</span>`
-      : `<span class="badge badge-pending">/${escapeHtml(h.predicted_phonemes || "")}/</span>`;
+    const badge = hasOv ? `<span class="badge badge-edited">overridden</span>` : "";
+    const ipaInfo = getHomoDisplayIpa(h);
+    const ipaClass = ipaInfo.overridden ? "kwic-ipa is-overridden" : "kwic-ipa";
+
+    const kwic = extractKwic(h.text, h.matched_word, 5);
     div.innerHTML = `
-      <div>
-        <div class="list-word">${escapeHtml(h.ref)} &middot; ${escapeHtml(h.matched_word)}</div>
-        <div class="list-sub">${escapeHtml(h.text.slice(0, 56))}...</div>
-      </div>
-      <div class="list-right">${badge}</div>
+      <span class="kwic-ref">${escapeHtml(h.ref)}</span>
+      <span class="kwic-before">${escapeHtml(kwic.before)}</span>
+      <span class="kwic-target">${escapeHtml(kwic.tokenPrefix)}<mark>${escapeHtml(kwic.match)}</mark> <span class="${ipaClass}">(${escapeHtml(ipaInfo.text)})</span>${escapeHtml(kwic.tokenSuffix)}</span>
+      <span class="kwic-after">${escapeHtml(kwic.after)}</span>
+      <span class="kwic-status">${badge}</span>
     `;
     div.addEventListener("click", () => selectHomograph(idx));
-    listEl.appendChild(div);
+    frag.appendChild(div);
   });
+  listEl.appendChild(frag);
+}
+
+function closeHomograph() {
+  state.selectedHomoIdx = null;
+  document.getElementById("homoWorkspace").classList.remove("has-selection");
+  document.getElementById("homoEditorContent").classList.add("hidden");
+  document.getElementById("homoEmptyState").classList.remove("hidden");
+  document.querySelectorAll("#homoList .homo-row.active").forEach((el) => el.classList.remove("active"));
 }
 
 function selectHomograph(idx) {
-  state.selectedHomoIdx = idx;
-  const h = state.filteredHomographs[idx];
-  if (!h) {
-    document.getElementById("homoEditorContent").classList.add("hidden");
-    document.getElementById("homoEmptyState").classList.remove("hidden");
+  if (idx === null || idx === undefined || idx < 0 || idx >= state.filteredHomographs.length) {
+    closeHomograph();
     return;
   }
+  state.selectedHomoIdx = idx;
+  const h = state.filteredHomographs[idx];
+  document.getElementById("homoWorkspace").classList.add("has-selection");
   document.getElementById("homoEmptyState").classList.add("hidden");
   document.getElementById("homoEditorContent").classList.remove("hidden");
 
@@ -560,6 +636,9 @@ function selectHomograph(idx) {
   document.getElementById("hEdWord").textContent = h.matched_word;
   document.getElementById("hEdPred").textContent = `/${h.predicted_phonemes || "—"}/`;
   document.getElementById("hEdVerseText").innerHTML = highlightWord(h.text, h.matched_word);
+
+  document.getElementById("btnHomoPrev").disabled = idx <= 0;
+  document.getElementById("btnHomoNext").disabled = idx >= state.filteredHomographs.length - 1;
 
   const ov = h.override || {};
   const badges = [`<span class="badge badge-count">lemma: ${escapeHtml(h.lemma)}</span>`];
@@ -588,12 +667,21 @@ function selectHomograph(idx) {
     });
     picksEl.appendChild(btn);
   }
-  renderHomoList();
+
+  document.querySelectorAll("#homoList .homo-row.active").forEach((el) => el.classList.remove("active"));
+  const activeRow = document.querySelector(`#homoList .homo-row[data-idx="${idx}"]`);
+  if (activeRow) {
+    activeRow.classList.add("active");
+    activeRow.scrollIntoView({ block: "nearest" });
+  }
 }
 
 async function saveHomograph(replacementVal, note, advance) {
+  if (state.selectedHomoIdx === null) return;
   const h = state.filteredHomographs[state.selectedHomoIdx];
   if (!h) return;
+  const curIdx = state.selectedHomoIdx;
+  const wasPendingFilter = state.homoStatus === "pending";
   const res = await fetch("/api/homographs/save", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -608,17 +696,27 @@ async function saveHomograph(replacementVal, note, advance) {
   });
   const data = await res.json();
   h.override = data.override || {};
-  const nextIdx = advance ? Math.min(state.selectedHomoIdx + 1, state.filteredHomographs.length - 1) : state.selectedHomoIdx;
   applyHomoFilters();
-  selectHomograph(Math.min(nextIdx, Math.max(0, state.filteredHomographs.length - 1)));
+  if (!state.filteredHomographs.length) {
+    closeHomograph();
+    return;
+  }
+  let nextIdx = curIdx;
+  if (advance) {
+    nextIdx = wasPendingFilter && replacementVal ? curIdx : curIdx + 1;
+  }
+  if (nextIdx >= state.filteredHomographs.length) {
+    nextIdx = state.filteredHomographs.length - 1;
+  }
+  selectHomograph(nextIdx);
 }
 
 function setDefaultPlayMode(mode) {
   state.defaultPlayMode = mode;
   localStorage.setItem("bsb_play_mode", mode);
-  const femaleIds = ["btnPlayWordBella", "btnPlayVerseBella", "btnHomoBella"];
-  const maleIds = ["btnPlayWordFenrir", "btnPlayVerseFenrir", "btnHomoFenrir"];
-  const bothIds = ["btnPlayWordBoth", "btnPlayVerseBoth", "btnHomoBoth"];
+  const femaleIds = ["btnPlayWordBella", "btnPlayVerseBella", "btnHomoWordBella", "btnHomoBella"];
+  const maleIds = ["btnPlayWordFenrir", "btnPlayVerseFenrir", "btnHomoWordFenrir", "btnHomoFenrir"];
+  const bothIds = ["btnPlayWordBoth", "btnPlayVerseBoth", "btnHomoWordBoth", "btnHomoBoth"];
   femaleIds.forEach((id) => document.getElementById(id)?.classList.toggle("active-play", mode === "female"));
   maleIds.forEach((id) => document.getElementById(id)?.classList.toggle("active-play", mode === "male"));
   bothIds.forEach((id) => document.getElementById(id)?.classList.toggle("active-play", mode === "both"));
@@ -752,24 +850,27 @@ function bindEvents() {
     state.homoLemma = e.target.value;
     updateHomoPredDropdown();
     applyHomoFilters();
-    if (state.filteredHomographs.length) selectHomograph(0);
+    closeHomograph();
   });
   document.getElementById("homoPredFilter").addEventListener("change", (e) => {
     state.homoPred = e.target.value;
     applyHomoFilters();
-    if (state.filteredHomographs.length) selectHomograph(0);
+    closeHomograph();
   });
   document.getElementById("homoStatusFilter").addEventListener("change", (e) => {
     state.homoStatus = e.target.value;
     applyHomoFilters();
+    closeHomograph();
   });
   document.getElementById("homoBookFilter").addEventListener("change", (e) => {
     state.homoBook = e.target.value;
     applyHomoFilters();
+    closeHomograph();
   });
   document.getElementById("homoSearch").addEventListener("input", (e) => {
     state.homoSearch = e.target.value;
     applyHomoFilters();
+    closeHomograph();
   });
   document.querySelectorAll("#homoTargetVoiceGroup .seg-btn").forEach((b) => {
     b.addEventListener("click", () => {
@@ -777,11 +878,27 @@ function bindEvents() {
       document.querySelectorAll("#homoTargetVoiceGroup .seg-btn").forEach((x) =>
         x.classList.toggle("active", x.dataset.voice === state.homoTargetVoice)
       );
-      selectHomograph(state.selectedHomoIdx);
+      if (state.selectedHomoIdx !== null) selectHomograph(state.selectedHomoIdx);
     });
   });
 
+  const homoWordPayload = () => {
+    if (state.selectedHomoIdx === null) return null;
+    const h = state.filteredHomographs[state.selectedHomoIdx];
+    if (!h) return null;
+    const ov = document.getElementById("hEdCustomInput").value.trim();
+    const effectiveOv =
+      ov || (h.predicted_phonemes ? `[${h.matched_word}](/${h.predicted_phonemes}/)` : "");
+    return {
+      text: h.matched_word,
+      word: h.matched_word,
+      override_text: effectiveOv,
+      ref: h.ref,
+      apply_dictionaries: true,
+    };
+  };
   const homoTtsPayload = () => {
+    if (state.selectedHomoIdx === null) return null;
     const h = state.filteredHomographs[state.selectedHomoIdx];
     if (!h) return null;
     const ov = document.getElementById("hEdCustomInput").value.trim();
@@ -793,6 +910,18 @@ function bindEvents() {
       apply_dictionaries: true,
     };
   };
+  document.getElementById("btnHomoWordFenrir").addEventListener("click", () => {
+    setDefaultPlayMode("male");
+    playWithMode(homoWordPayload(), "male");
+  });
+  document.getElementById("btnHomoWordBella").addEventListener("click", () => {
+    setDefaultPlayMode("female");
+    playWithMode(homoWordPayload(), "female");
+  });
+  document.getElementById("btnHomoWordBoth").addEventListener("click", () => {
+    setDefaultPlayMode("both");
+    playWithMode(homoWordPayload(), "both");
+  });
   document.getElementById("btnHomoFenrir").addEventListener("click", () => {
     setDefaultPlayMode("male");
     playWithMode(homoTtsPayload(), "male");
@@ -805,6 +934,20 @@ function bindEvents() {
     setDefaultPlayMode("both");
     playWithMode(homoTtsPayload(), "both");
   });
+  document.getElementById("btnHomoPrev").addEventListener("click", () => {
+    if (state.selectedHomoIdx !== null && state.selectedHomoIdx > 0) {
+      selectHomograph(state.selectedHomoIdx - 1);
+    }
+  });
+  document.getElementById("btnHomoNext").addEventListener("click", () => {
+    if (
+      state.selectedHomoIdx !== null &&
+      state.selectedHomoIdx < state.filteredHomographs.length - 1
+    ) {
+      selectHomograph(state.selectedHomoIdx + 1);
+    }
+  });
+  document.getElementById("btnHomoClose").addEventListener("click", closeHomograph);
   document.getElementById("btnHomoSave").addEventListener("click", () => {
     const val = document.getElementById("hEdCustomInput").value.trim();
     saveHomograph(val, "custom", true);
@@ -859,7 +1002,12 @@ function bindEvents() {
         e.preventDefault();
         playWithMode(wordTtsPayload(e.shiftKey ? "verse" : "word"));
       }
-    } else if (activeTab === "homographs") {
+    } else if (activeTab === "homographs" && state.selectedHomoIdx !== null) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeHomograph();
+        return;
+      }
       if (e.ctrlKey && !e.metaKey && !e.altKey) {
         const sym = IPA_SHORTCUT_MAP[e.key.toLowerCase()];
         if (sym && id === "hEdCustomInput") {
@@ -868,10 +1016,29 @@ function bindEvents() {
           return;
         }
       }
-      if (e.key === "Enter" && id === "hEdCustomInput") {
+      if (
+        e.key === "Enter" &&
+        id !== "homoSearch" &&
+        id !== "btnHomoClear" &&
+        id !== "btnHomoClose" &&
+        id !== "btnHomoPrev" &&
+        id !== "btnHomoNext" &&
+        tag !== "SELECT" &&
+        tag !== "TEXTAREA"
+      ) {
         e.preventDefault();
         const val = document.getElementById("hEdCustomInput").value.trim();
         saveHomograph(val, "custom", true);
+        return;
+      }
+      if (
+        e.code === "Space" &&
+        (!["INPUT", "TEXTAREA", "SELECT"].includes(tag) ||
+          (id === "hEdCustomInput" &&
+            (!activeEl.value.trim() || activeEl.value.trim().startsWith("["))))
+      ) {
+        e.preventDefault();
+        playWithMode(e.shiftKey ? homoTtsPayload() : homoWordPayload());
       }
     }
   });
@@ -886,6 +1053,7 @@ function applyMaleVoice(newMale) {
     `Kokoro-82M · American English · ${state.femaleVoice} (default) & ${newMale}`;
   document.getElementById("btnPlayWordFenrir").textContent = newMale;
   document.getElementById("btnPlayVerseFenrir").textContent = newMale;
+  document.getElementById("btnHomoWordFenrir").textContent = newMale;
   document.getElementById("btnHomoFenrir").textContent = newMale;
 
   const tMale = document.getElementById("btnTargetMale");
@@ -900,12 +1068,13 @@ function applyMaleVoice(newMale) {
   hMale.textContent = `${newMale} only`;
   if (state.homoTargetVoice === prevMale) {
     state.homoTargetVoice = newMale;
-    if (state.filteredHomographs.length) selectHomograph(state.selectedHomoIdx);
+    if (state.selectedHomoIdx !== null) selectHomograph(state.selectedHomoIdx);
   }
 }
 
 async function init() {
-  buildIpaBar();
+  buildIpaBar("ipaBar", "edPhonemeInput");
+  buildIpaBar("homoIpaBar", "hEdCustomInput");
   bindEvents();
 
   const [metaRes, wordsRes, homoRes] = await Promise.all([
@@ -943,7 +1112,6 @@ async function init() {
 
   populateHomoLemmaDropdown();
   applyHomoFilters();
-  if (state.filteredHomographs.length) selectHomograph(0);
 }
 
 init();

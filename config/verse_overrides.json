@@ -12,5 +12,916 @@
       }
     }
   },
-  "verses": {}
+  "verses": {
+    "GEN 27:3": {
+      "bow": {
+        "replacement": "[bow](/bˈO/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "GEN 34:10": {
+      "Live": {
+        "replacement": "[live](/lˈɪv/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "GEN 41:43": {
+      "Bow": {
+        "replacement": "[bow](/bˈW/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "EXO 15:10": {
+      "lead": {
+        "replacement": "[lead](/lˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "NUM 31:22": {
+      "lead": {
+        "replacement": "[lead](/lˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "DEU 32:39": {
+      "wound": {
+        "replacement": "[wound](/wˈund/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "NEH 6:6": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "EST 6:1": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "JOB 19:24": {
+      "lead": {
+        "replacement": "[lead](/lˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "PRO 7:2": {
+      "live": {
+        "replacement": "[live](/lˈɪv/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "PRO 13:25": {
+      "content": {
+        "replacement": "[content](/kəntˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "PRO 19:23": {
+      "content": {
+        "replacement": "[content](/kəntˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "ECC 1:8": {
+      "content": {
+        "replacement": "[content](/kəntˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "ISA 65:20": {
+      "live": {
+        "replacement": "[live](/lˈɪv/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "ISA 66:9": {
+      "close": {
+        "replacement": "[close](/klˈOz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      }
+    },
+    "JER 6:29": {
+      "lead": {
+        "replacement": "[lead](/lˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "custom"
+      },
+      "proceeds": {
+        "replacement": "[proceeds](/pɹəsˈidz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "PRO 14:19": {
+      "bow": {
+        "replacement": "[bow](/bˈW/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "bend down"
+      }
+    },
+    "ISA 34:16": {
+      "read": {
+        "replacement": "[read](/ɹˈid/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "present/imperative"
+      }
+    },
+    "JER 27:12": {
+      "live": {
+        "replacement": "[live](/lˈɪv/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "JER 36:15": {
+      "read": {
+        "replacement": "[read](/ɹˈid/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "present/imperative"
+      }
+    },
+    "JER 51:61": {
+      "read": {
+        "replacement": "[read](/ɹˈid/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "present"
+      }
+    },
+    "EZK 18:23": {
+      "live": {
+        "replacement": "[live](/lˈɪv/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "EZK 18:32": {
+      "live": {
+        "replacement": "[live](/lˈɪv/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "EZK 22:18": {
+      "lead": {
+        "replacement": "[lead](/lˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "metal"
+      }
+    },
+    "EZK 22:20": {
+      "lead": {
+        "replacement": "[lead](/lˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "metal"
+      }
+    },
+    "EZK 27:12": {
+      "lead": {
+        "replacement": "[lead](/lˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "metal"
+      }
+    },
+    "EZK 28:9": {
+      "wound": {
+        "replacement": "[wound](/wˈund/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "injury/verb"
+      }
+    },
+    "HOS 10:12": {
+      "Sow": {
+        "replacement": "[Sow](/sˈO/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "plant seed"
+      }
+    },
+    "AMO 5:4": {
+      "live": {
+        "replacement": "[live](/lˈɪv/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "AMO 5:6": {
+      "live": {
+        "replacement": "[live](/lˈɪv/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "ZEC 5:7": {
+      "lead": {
+        "replacement": "[lead](/lˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "metal"
+      }
+    },
+    "ZEC 5:8": {
+      "lead": {
+        "replacement": "[lead](/lˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "metal"
+      }
+    },
+    "MAT 12:3": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past participle"
+      }
+    },
+    "MAT 19:4": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past participle"
+      }
+    },
+    "MAT 21:16": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past participle"
+      }
+    },
+    "MAT 21:42": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past participle"
+      }
+    },
+    "MAT 22:31": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past participle"
+      }
+    },
+    "MRK 2:25": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past participle"
+      }
+    },
+    "MRK 5:23": {
+      "live": {
+        "replacement": "[live](/lˈɪv/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "MRK 12:10": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past participle"
+      }
+    },
+    "MRK 12:26": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past participle"
+      }
+    },
+    "LUK 3:14": {
+      "content": {
+        "replacement": "[content](/kəntˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "satisfied"
+      }
+    },
+    "LUK 6:3": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past participle"
+      }
+    },
+    "1TH 5:27": {
+      "read": {
+        "replacement": "[read](/ɹˈɛd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past participle"
+      }
+    },
+    "HEB 12:9": {
+      "live": {
+        "replacement": "[live](/lˈɪv/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "HEB 13:5": {
+      "content": {
+        "replacement": "[content](/kəntˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "satisfied"
+      }
+    },
+    "1SA 14:39": {
+      "lives": {
+        "replacement": "[lives](/lˈɪvz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "1SA 25:34": {
+      "lives": {
+        "replacement": "[lives](/lˈɪvz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "PRO 14:1": {
+      "tears": {
+        "replacement": "[tears](/tˈɛɹz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "rips down"
+      }
+    },
+    "MIC 5:8": {
+      "tears": {
+        "replacement": "[tears](/tˈɛɹz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "rips prey"
+      }
+    },
+    "JHN 4:37": {
+      "sows": {
+        "replacement": "[sows](/sˈOz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "plants seed"
+      }
+    },
+    "TIT 2:12": {
+      "lives": {
+        "replacement": "[lives](/lˈIvz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "noun plural"
+      }
+    },
+    "HEB 1:7": {
+      "winds": {
+        "replacement": "[winds](/wˈɪndz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "moving air"
+      }
+    },
+    "PSA 73:7": {
+      "proceeds": {
+        "replacement": "[proceeds](/pɹəsˈidz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "REV 11:5": {
+      "proceeds": {
+        "replacement": "[proceeds](/pɹəsˈidz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "EXO 29:4": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "LEV 2:11": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "LEV 22:15": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "NUM 15:9": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "NUM 15:10": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "NUM 18:19": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "NUM 18:24": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "NUM 28:2": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "NUM 28:9": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "NUM 28:19": {
+      "Present": {
+        "replacement": "[Present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "NUM 29:8": {
+      "Present": {
+        "replacement": "[Present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "1SA 12:7": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "2CH 29:7": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "ACT 24:17": {
+      "present": {
+        "replacement": "[present](/pɹizˈɛnt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "DEU 8:13": {
+      "increase": {
+        "replacement": "[increase](/ɪnkɹˈis/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "PSA 25:17": {
+      "increase": {
+        "replacement": "[increase](/ɪnkɹˈis/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "PSA 62:10": {
+      "increase": {
+        "replacement": "[increase](/ɪnkɹˈis/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "PSA 49:16": {
+      "increases": {
+        "replacement": "[increases](/ɪnkɹˈisᵻz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "PRO 29:16": {
+      "increases": {
+        "replacement": "[increases](/ɪnkɹˈisᵻz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "ECC 1:18": {
+      "increases": {
+        "replacement": "[increases](/ɪnkɹˈisᵻz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "2CO 10:15": {
+      "increases": {
+        "replacement": "[increases](/ɪnkɹˈisᵻz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "PRO 17:5": {
+      "insults": {
+        "replacement": "[insults](/ɪnsˈʌlts/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "LAM 4:9": {
+      "produce": {
+        "replacement": "[produce](/pɹˈOdˌus/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "noun"
+      }
+    },
+    "1SA 12:15": {
+      "rebel": {
+        "replacement": "[rebel](/ɹəbˈɛl/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "ISA 1:20": {
+      "rebel": {
+        "replacement": "[rebel](/ɹəbˈɛl/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "JOB 13:26": {
+      "record": {
+        "replacement": "[record](/ɹəkˈɔɹd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "ISA 5:25": {
+      "refuse": {
+        "replacement": "[refuse](/ɹˈɛfjˌus/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "noun"
+      }
+    },
+    "LAM 3:45": {
+      "refuse": {
+        "replacement": "[refuse](/ɹˈɛfjˌus/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "noun"
+      }
+    },
+    "MAT 19:6": {
+      "separate": {
+        "replacement": "[separate](/sˈɛpəɹˌAt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "MRK 10:9": {
+      "separate": {
+        "replacement": "[separate](/sˈɛpəɹˌAt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "PRO 17:9": {
+      "separates": {
+        "replacement": "[separates](/sˈɛpəɹˌAts/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "2CH 4:16": {
+      "objects": {
+        "replacement": "[objects](/ˈɑbʤəkts/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "noun"
+      }
+    },
+    "MIC 3:9": {
+      "pervert": {
+        "replacement": "[pervert](/pəɹvˈɜɹt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb"
+      }
+    },
+    "LEV 22:21": {
+      "defect": {
+        "replacement": "[defect](/dˈifɛkt/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "noun"
+      }
+    },
+    "MAT 11:25": {
+      "learned": {
+        "replacement": "[learned](/lˈɜɹnɪd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "adjective/noun"
+      }
+    },
+    "LUK 10:21": {
+      "learned": {
+        "replacement": "[learned](/lˈɜɹnɪd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "adjective/noun"
+      }
+    },
+    "LEV 19:32": {
+      "aged": {
+        "replacement": "[aged](/ˈAʤɪd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "elderly"
+      }
+    },
+    "JOB 15:10": {
+      "aged": {
+        "replacement": "[aged](/ˈAʤɪd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "elderly"
+      }
+    },
+    "PRO 17:6": {
+      "aged": {
+        "replacement": "[aged](/ˈAʤɪd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "elderly"
+      }
+    },
+    "JOL 2:16": {
+      "aged": {
+        "replacement": "[aged](/ˈAʤɪd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "elderly"
+      }
+    },
+    "PHM 1:9": {
+      "aged": {
+        "replacement": "[aged](/ˈAʤɪd/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "elderly"
+      }
+    },
+    "GEN 5:29": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "LEV 20:9": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "NUM 23:8": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "JDG 9:27": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "1SA 17:43": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "2SA 19:21": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "1KI 21:10": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "1KI 21:13": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "JOB 1:5": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "JOB 3:1": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "ECC 7:22": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "MRK 11:21": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "REV 16:9": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "REV 16:21": {
+      "cursed": {
+        "replacement": "[cursed](/kˈɜɹst/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "past verb"
+      }
+    },
+    "SNG 2:7": {
+      "does": {
+        "replacement": "[does](/dˈOz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "female deer"
+      }
+    },
+    "SNG 3:5": {
+      "does": {
+        "replacement": "[does](/dˈOz/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "female deer"
+      }
+    },
+    "JER 46:4": {
+      "Polish": {
+        "replacement": "[Polish](/pˈɑlɪʃ/)",
+        "voice_overrides": {},
+        "status": "approved",
+        "note": "verb polish, not nationality"
+      }
+    }
+  }
 }

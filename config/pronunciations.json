@@ -29777,6 +29777,51 @@
       "count": 2,
       "espeak_fallback": true,
       "default_phonemes": "ʃˈipʃɪɹəɹz"
+    },
+    "bowed": {
+      "replacement": "[bowed](/bˈWd/)",
+      "voice_overrides": {},
+      "status": "approved",
+      "category": "custom",
+      "count": 62,
+      "espeak_fallback": false,
+      "default_phonemes": "bˈOd"
+    },
+    "crooked": {
+      "replacement": "[crooked](/kɹˈʊkɪd/)",
+      "voice_overrides": {},
+      "status": "approved",
+      "category": "custom",
+      "count": 12,
+      "espeak_fallback": false,
+      "default_phonemes": "kɹˈʊkt"
+    },
+    "axes": {
+      "replacement": "[axes](/ˈæksᵻz/)",
+      "voice_overrides": {},
+      "status": "approved",
+      "category": "custom",
+      "count": 6,
+      "espeak_fallback": false,
+      "default_phonemes": "ˈæksˌiz"
+    },
+    "beloved": {
+      "replacement": "[beloved](/bəlˈʌvɪd/)",
+      "voice_overrides": {},
+      "status": "approved",
+      "category": "custom",
+      "count": 95,
+      "espeak_fallback": false,
+      "default_phonemes": "bəlˈʌvd"
+    },
+    "Beloved": {
+      "replacement": "[Beloved](/bəlˈʌvɪd/)",
+      "voice_overrides": {},
+      "status": "approved",
+      "category": "custom",
+      "count": 16,
+      "espeak_fallback": false,
+      "default_phonemes": "bəlˈʌvd"
     }
   }
 }
