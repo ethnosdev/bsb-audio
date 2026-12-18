@@ -80,5 +80,5 @@ Want to regenerate the audio locally, change voices, or export at a different au
 ## Attribution & License
 
 - **Project, Scripts, Pronunciation Lexicon & Generated Audio:** Dedicated to the public domain under **CC0 1.0 Universal** ([LICENSE](LICENSE)).
-- **Scripture Text:** **Berean Standard Bible (BSB)** — explicitly dedicated to the public domain (CC0 / Public Domain) by Bible Hub / Berean Bible.
+- **Scripture Text:** **Berean Standard Bible (BSB)** — 3rd printing (7-31-2026) v5.24; explicitly dedicated to the public domain (CC0 / Public Domain) by Bible Hub / Berean Bible.
 - **TTS Engine:** [Kokoro-82M](https://huggingface.co/mlx-community/Kokoro-82M-bf16) (`mlx-audio` & `misaki`, Apache 2.0).
