@@ -1,85 +1,44 @@
-# Berean Standard Bible (BSB) — Automated Public Domain Audio & Pronunciation Lexicon
+# Berean Standard Bible (BSB) Audio & Pronunciation Lexicon
 
-A reproducible, Apple Silicon pipeline that generates a complete American English audio edition of the **Berean Standard Bible (BSB)** (66 books, 1,189 chapters) with **exact per-verse audio timestamps**, loudness-normalized **16 kbps mono Opus** audio, and a standalone **human-reviewed Bible pronunciation lexicon**—all dedicated to the public domain (**CC0 1.0 Universal**).
+A complete American English audio edition of the **Berean Standard Bible (BSB)** (all 66 books, 1,189 chapters) with **per-verse audio timestamps** and a standalone **human-reviewed Bible pronunciation lexicon**—all dedicated to the public domain (**CC0 1.0 Universal**).
 
-> **AI Narration Disclosure:** All generated audio in this project is synthesized using the open-weight **Kokoro-82M** TTS model (`mlx-community/Kokoro-82M-bf16`, `lang_code="a"`, `speed=0.95`) on local Apple Silicon hardware rather than a human voice actor.
+> **AI Narration Disclosure:** All audio in this project is synthesized using the open-weight **Kokoro-82M** TTS model rather than a human voice actor.
 
 ---
 
-## Published Releases & Downloads
+## Audio Editions & Sample Listening
 
-| Edition | Voice | Format & Mastering | Total Audio Size | Streaming URL Pattern / Release |
-|---|---|---|---:|---|
-| **BSB Audio — Female (`af_bella`)** | `af_bella` | 16 kbps mono Opus, `-16 LUFS` + `.timings.json` | **548.28 MB** (77.20 hrs) | `https://bsb.ethnos.dev/audio/afbella/{NN_BOOK}_{CCC}.opus` · [Releases](https://github.com/ethnosdev/bsb-audio/releases) |
-| **BSB Audio — Male (`am_liam`)** | `am_liam` | 16 kbps mono Opus, `-16 LUFS` + `.timings.json` | **499.53 MB** (67.63 hrs) | `https://bsb.ethnos.dev/audio/amliam/{NN_BOOK}_{CCC}.opus` · [Releases](https://github.com/ethnosdev/bsb-audio/releases) |
-| **Bible Pronunciation Lexicon** | — | JSON & TSV (3,269 reviewed entries) | 777 KB / 288 KB | [bible_pronunciations.json](lexicon/bible_pronunciations.json) · [bible_pronunciations.tsv](lexicon/bible_pronunciations.tsv) |
+Complete downloadable `.zip` archives—bundling all 1,189 chapter audio files together with their matching `.timings.json` files—are available on [GitHub Releases](https://github.com/ethnosdev/bsb-audio/releases):
 
-### Sample Audio (Direct Streams)
+| Edition                | Voice      | Length      | Total Size    | Format                                           |
+| ---------------------- | ---------- | ----------- | ------------- | ------------------------------------------------ |
+| **BSB Audio — Female** | `af_bella` | 77.20 hours | **548.28 MB** | 16 kbps mono Opus (`-16 LUFS`) + `.timings.json` |
+| **BSB Audio — Male**   | `am_liam`  | 67.63 hours | **499.53 MB** | 16 kbps mono Opus (`-16 LUFS`) + `.timings.json` |
 
-| Passage | Genre | Female (`af_bella`) | Male (`am_liam`) |
-|---|---|---|---|
-| **Genesis 1** | Narrative | [01_GEN_001.opus](https://bsb.ethnos.dev/audio/afbella/01_GEN_001.opus) | [01_GEN_001.opus](https://bsb.ethnos.dev/audio/amliam/01_GEN_001.opus) |
+### Sample Chapters
+
+Listen to three sample chapters comparing both voices across narrative, genealogies, and epistle prose:
+
+| Passage            | Genre                        | Female (`af_bella`)                                                     | Male (`am_liam`)                                                       |
+| ------------------ | ---------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Genesis 1**      | Narrative                    | [01_GEN_001.opus](https://bsb.ethnos.dev/audio/afbella/01_GEN_001.opus) | [01_GEN_001.opus](https://bsb.ethnos.dev/audio/amliam/01_GEN_001.opus) |
 | **1 Chronicles 1** | Genealogies & Biblical Names | [13_1CH_001.opus](https://bsb.ethnos.dev/audio/afbella/13_1CH_001.opus) | [13_1CH_001.opus](https://bsb.ethnos.dev/audio/amliam/13_1CH_001.opus) |
-| **Psalm 23** | Poetry | [19_PSA_023.opus](https://bsb.ethnos.dev/audio/afbella/19_PSA_023.opus) | [19_PSA_023.opus](https://bsb.ethnos.dev/audio/amliam/19_PSA_023.opus) |
-| **Romans 8** | Epistle | [45_ROM_008.opus](https://bsb.ethnos.dev/audio/afbella/45_ROM_008.opus) | [45_ROM_008.opus](https://bsb.ethnos.dev/audio/amliam/45_ROM_008.opus) |
-| **1 John 1** | General Epistle | [62_1JN_001.opus](https://bsb.ethnos.dev/audio/afbella/62_1JN_001.opus) | [62_1JN_001.opus](https://bsb.ethnos.dev/audio/amliam/62_1JN_001.opus) |
-
-### Verified Build Metrics (`src/verify_build.py`)
-- **Chapters:** `1,189 / 1,189` per voice across all 66 canonical books (`731,372` spoken words)
-- **`af_bella` (Female):** `548.28 MB` audio · `77.20 hours` · `-16.65` to `-15.95 LUFS` (median `-16.31`) · `104.0–186.2 WPM` (median `157.2`) · **0 errors / 0 outliers**
-- **`am_liam` (Male):** `499.53 MB` audio · `67.63 hours` · `-16.69` to `-16.09 LUFS` (median `-16.35`) · `107.7–216.2 WPM` (median `178.8`) · **0 errors / 0 outliers**
-- **Integrity Checks:** Both complete editions passed with `0` missing/corrupt files, `0` non-monotonic/truncated timings, and `100%` Vorbis metadata tags populated.
+| **Romans 8**       | Epistle                      | [45_ROM_008.opus](https://bsb.ethnos.dev/audio/afbella/45_ROM_008.opus) | [45_ROM_008.opus](https://bsb.ethnos.dev/audio/amliam/45_ROM_008.opus) |
 
 ---
 
-## Standalone Bible Pronunciation Lexicon (`lexicon/`)
+## Audio & Per-Verse Timings
 
-Even outside the BSB, the reviewed pronunciation dictionary is published as standalone, tool-agnostic data files generated by [`src/export_pronunciations.py`](src/export_pronunciations.py):
-
-- [`lexicon/bible_pronunciations.json`](lexicon/bible_pronunciations.json)
-- [`lexicon/bible_pronunciations.tsv`](lexicon/bible_pronunciations.tsv)
-
-Each of the **3,269 entries** (**1,637** manual overrides + **1,632** human-approved Misaki defaults) includes:
-
-| Column | Example (`Mahalalel`) | Description |
-|---|---|---|
-| `word` | `Mahalalel` | Exact word/name spelling |
-| `ipa` | `məhˈɑlələl` | General American standard IPA |
-| `misaki_ipa` | `məhˈɑləlᵊl` | Native Misaki / Kokoro-82M phoneme string |
-| `kokoro_inline` | `[Mahalalel](/məhˈɑləlᵊl/)` | Ready-to-use inline override for Kokoro-82M |
-| `category` | `proper_noun` | `proper_noun`, `foreign_or_questionable`, or `custom` |
-| `source` | `manual_override` | `manual_override` or `misaki_default` |
-| `bsb_count` | `8` | Total occurrences in the Berean Standard Bible |
-
-*Note on IPA stress placement:* Primary (`ˈ`) and secondary (`ˌ`) stress marks follow the Misaki convention (placed directly before the stressed vowel rather than before the syllable onset). BSB-specific all-caps typography entries (`THE`, `OF`, etc.) and source typo fixes are excluded by default (`--include-allcaps` includes typography rules).
-
-To regenerate the exported lexicon after editing [`config/pronunciations.json`](config/pronunciations.json):
-
-```bash
-./.venv/bin/python src/export_pronunciations.py
-```
-
----
-
-## Output Audio & Per-Verse Timing Format
-
-Generated chapters follow a deterministic folder and naming convention (`output/{voice}/{NN_BOOK}/{NN_BOOK}_{CCC}.opus` + `.timings.json`), for example `output/af_bella/01_GEN/01_GEN_001.opus` and `01_GEN_001.timings.json`. On the public CDN, audio files are hosted in flat folders (`https://bsb.ethnos.dev/audio/afbella/{NN_BOOK}_{CCC}.opus` and `https://bsb.ethnos.dev/audio/amliam/{NN_BOOK}_{CCC}.opus`), while GitHub Release archives bundle both `.opus` and `.timings.json` together by voice.
-
-- **Codec:** Mono Opus (`libopus`, 16 kbps, 48 kHz Ogg container, `-application voip`)
-- **Loudness:** Two-pass EBU R128 normalized (`-16.0 LUFS`, `-1.0 dBTP`)
-- **Metadata:** Vorbis comments (`title`, `album`, `artist`, `track`, `genre`, CC0 `comment`)
-- **Per-Verse Timings (`*.timings.json`):** Extracted directly from Kokoro/Misaki token timestamps while merging mid-sentence verse boundaries for seamless natural phrasing:
+- **Spoken Content:** Each chapter opens with a spoken book and chapter announcement (e.g., *"Genesis, chapter 1"*, *"Psalm 23"*), includes Psalm superscriptions and *Selah*, and omits section headings, footnotes, and cross-references. Mid-sentence verse boundaries are read seamlessly without artificial pauses.
+- **Audio Format:** Encoded as compact **16 kbps mono Opus** files normalized to a consistent **-16 LUFS** loudness across all 1,189 chapters, with embedded book, chapter, and public-domain metadata tags.
+- **Per-Verse Timings (`*.timings.json`):** Every audio file has a companion JSON timing file giving exact start and end timestamps (in seconds) for the chapter announcement, optional Psalm superscription (`verse: 0`), and every verse—making it straightforward to build synchronized read-along Bible apps or audio players:
 
 ```json
 {
-  "book_num": 19,
   "book_code": "PSA",
   "book_name": "Psalms",
   "chapter": 3,
   "voice": "af_bella",
-  "speed": 0.95,
-  "audio_file": "19_PSA_003.opus",
-  "audio_format": "opus",
   "audio_duration": 62.41,
   "items": [
     { "type": "chapter_intro", "verse": null, "start": 0.0, "end": 1.12, "text": "Psalm 3." },
@@ -91,45 +50,30 @@ Generated chapters follow a deterministic folder and naming convention (`output/
 
 ---
 
-## Reproducing Locally (Apple Silicon macOS)
+## Bible Pronunciation Lexicon (`lexicon/`)
 
-### Prerequisites
-- Apple Silicon Mac with Homebrew `espeak-ng` and `ffmpeg` installed
-- `uv` Python package manager
+Because biblical names and rare words are challenging for text-to-speech systems, all proper nouns, foreign/transliterated terms, and context-dependent homographs across the BSB were audited and reviewed. The resulting dictionary is published as standalone, tool-agnostic data files for use in any Bible or TTS project:
 
-```bash
-uv venv --python 3.12 --seed .venv
-uv pip install --python ./.venv/bin/python mlx-audio soundfile "misaki[en]<0.9" num2words spacy phonemizer-fork espeakng-loader fastapi uvicorn
-./.venv/bin/python -m spacy download en_core_web_sm
-```
+- [`lexicon/bible_pronunciations.json`](lexicon/bible_pronunciations.json) (777 KB)
+- [`lexicon/bible_pronunciations.tsv`](lexicon/bible_pronunciations.tsv) (288 KB)
 
-### Key Pipeline Scripts
-1. **Parse BSB USFM (`./bsb_usfm/` -> `data/bsb_parsed.json`):**
-   ```bash
-   ./.venv/bin/python src/parse_usfm.py
-   ```
-   Preserves paragraph/poetry pauses, Psalm `\d` superscriptions, and `\qs Selah\qs*`, while stripping section headings, footnotes, cross-references, and inline USFM tags.
-2. **Audit Pronunciations & Homographs:**
-   ```bash
-   ./.venv/bin/python src/analyze_pronunciations.py
-   ```
-3. **Review Pronunciations & Sync Locally:**
-   ```bash
-   ./.venv/bin/python review_app/server.py
-   ```
-   Opens the pronunciation editor at `http://localhost:8000` and the live verse-highlighting sync tester at `http://localhost:8000/sync`.
-4. **Full-Bible Resumable Build:**
-   ```bash
-   ./.venv/bin/python src/build_all.py --dry-run
-   caffeinate -i ./.venv/bin/python src/build_all.py --voice af_bella
-   caffeinate -i ./.venv/bin/python src/build_all.py --voice am_liam
-   ```
-   Maintains `data/manifest_{voice}.json` atomically per chapter so interrupted runs resume cleanly and edits to individual words/verses selectively rebuild only affected chapters.
-5. **Verify Finished Audio & Timings:**
-   ```bash
-   ./.venv/bin/python src/verify_build.py --voice af_bella
-   ./.venv/bin/python src/verify_build.py --voice am_liam
-   ```
+Each of the **3,269 entries** (**1,637** manual overrides + **1,632** reviewed defaults) includes standard General American IPA alongside Kokoro/Misaki phoneme notation:
+
+| Column          | Example (`Nebuchadnezzar`)          | Description                                           |
+| --------------- | ----------------------------------- | ----------------------------------------------------- |
+| `word`          | `Nebuchadnezzar`                    | Exact word/name spelling                              |
+| `ipa`           | `nˌɛbəkənˈɛzəɹ`                     | General American standard IPA                         |
+| `misaki_ipa`    | `nˌɛbəkənˈɛzəɹ`                     | Native Misaki / Kokoro-82M phoneme string             |
+| `kokoro_inline` | `[Nebuchadnezzar](/nˌɛbəkənˈɛzəɹ/)` | Ready-to-use inline override for Kokoro-82M           |
+| `category`      | `proper_noun`                       | `proper_noun`, `foreign_or_questionable`, or `custom` |
+| `source`        | `manual_override`                   | `manual_override` or `misaki_default`                 |
+| `bsb_count`     | `95`                                | Total occurrences in the Berean Standard Bible        |
+
+---
+
+## Reproducing or Customizing Locally
+
+Want to regenerate the audio locally, change voices, or export at a different audio format or bitrate (such as higher-bitrate Opus or MP3)? See the **[Local Reproduction & Customization Guide](docs/reproducing.md)**.
 
 ---
 
@@ -137,4 +81,4 @@ uv pip install --python ./.venv/bin/python mlx-audio soundfile "misaki[en]<0.9" 
 
 - **Project, Scripts, Pronunciation Lexicon & Generated Audio:** Dedicated to the public domain under **CC0 1.0 Universal** ([LICENSE](LICENSE)).
 - **Scripture Text:** **Berean Standard Bible (BSB)** — explicitly dedicated to the public domain (CC0 / Public Domain) by Bible Hub / Berean Bible.
-- **TTS Engine:** [Kokoro-82M](https://huggingface.co/mlx-community/Kokoro-82M-bf16) via `mlx-audio` & `misaki` (Apache 2.0).
+- **TTS Engine:** [Kokoro-82M](https://huggingface.co/mlx-community/Kokoro-82M-bf16) (`mlx-audio` & `misaki`, Apache 2.0).
