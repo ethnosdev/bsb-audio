@@ -6,21 +6,29 @@ A reproducible, Apple Silicon pipeline that generates a complete American Englis
 
 ---
 
-## Published Releases & Downloads *(Placeholder — In Progress)*
+## Published Releases & Downloads
 
-Full-Bible audio generation is currently running. Final release links and verified build metrics will be added here once the 1,189-chapter build and integrity verification complete:
-
-| Edition | Voice | Format & Mastering | Total Size | Download / Mirror |
+| Edition | Voice | Format & Mastering | Total Audio Size | Streaming URL Pattern / Release |
 |---|---|---|---:|---|
-| **BSB Audio — Female (`af_bella`)** | `af_bella` | 16 kbps mono Opus, `-16 LUFS` + `.timings.json` | *TBD (~530–550 MB)* | *GitHub Release / R2 / Hugging Face TBD* |
-| **BSB Audio — Male (`am_liam`)** | `am_liam` | 16 kbps mono Opus, `-16 LUFS` + `.timings.json` | *TBD (~530–550 MB)* | *GitHub Release / R2 / Hugging Face TBD* |
+| **BSB Audio — Female (`af_bella`)** | `af_bella` | 16 kbps mono Opus, `-16 LUFS` + `.timings.json` | **548.28 MB** (77.20 hrs) | `https://bsb.ethnos.dev/audio/afbella/{NN_BOOK}_{CCC}.opus` · [Releases](https://github.com/ethnosdev/bsb-audio/releases) |
+| **BSB Audio — Male (`am_liam`)** | `am_liam` | 16 kbps mono Opus, `-16 LUFS` + `.timings.json` | **499.53 MB** (67.63 hrs) | `https://bsb.ethnos.dev/audio/amliam/{NN_BOOK}_{CCC}.opus` · [Releases](https://github.com/ethnosdev/bsb-audio/releases) |
 | **Bible Pronunciation Lexicon** | — | JSON & TSV (3,269 reviewed entries) | 777 KB / 288 KB | [bible_pronunciations.json](lexicon/bible_pronunciations.json) · [bible_pronunciations.tsv](lexicon/bible_pronunciations.tsv) |
 
-### Verified Build Metrics *(Placeholder)*
-- **Chapters:** `TBD / 1,189` across all 66 canonical books
-- **Total Duration:** `TBD` hours (`af_bella`) / `TBD` hours (`am_liam`)
-- **Loudness Range:** `TBD LUFS` (target `-16.0 LUFS`, two-pass EBU R128)
-- **WPM / Timestamp Integrity Check:** `TBD` (`src/verify_build.py`)
+### Sample Audio (Direct Streams)
+
+| Passage | Genre | Female (`af_bella`) | Male (`am_liam`) |
+|---|---|---|---|
+| **Genesis 1** | Narrative | [01_GEN_001.opus](https://bsb.ethnos.dev/audio/afbella/01_GEN_001.opus) | [01_GEN_001.opus](https://bsb.ethnos.dev/audio/amliam/01_GEN_001.opus) |
+| **1 Chronicles 1** | Genealogies & Biblical Names | [13_1CH_001.opus](https://bsb.ethnos.dev/audio/afbella/13_1CH_001.opus) | [13_1CH_001.opus](https://bsb.ethnos.dev/audio/amliam/13_1CH_001.opus) |
+| **Psalm 23** | Poetry | [19_PSA_023.opus](https://bsb.ethnos.dev/audio/afbella/19_PSA_023.opus) | [19_PSA_023.opus](https://bsb.ethnos.dev/audio/amliam/19_PSA_023.opus) |
+| **Romans 8** | Epistle | [45_ROM_008.opus](https://bsb.ethnos.dev/audio/afbella/45_ROM_008.opus) | [45_ROM_008.opus](https://bsb.ethnos.dev/audio/amliam/45_ROM_008.opus) |
+| **1 John 1** | General Epistle | [62_1JN_001.opus](https://bsb.ethnos.dev/audio/afbella/62_1JN_001.opus) | [62_1JN_001.opus](https://bsb.ethnos.dev/audio/amliam/62_1JN_001.opus) |
+
+### Verified Build Metrics (`src/verify_build.py`)
+- **Chapters:** `1,189 / 1,189` per voice across all 66 canonical books (`731,372` spoken words)
+- **`af_bella` (Female):** `548.28 MB` audio · `77.20 hours` · `-16.65` to `-15.95 LUFS` (median `-16.31`) · `104.0–186.2 WPM` (median `157.2`) · **0 errors / 0 outliers**
+- **`am_liam` (Male):** `499.53 MB` audio · `67.63 hours` · `-16.69` to `-16.09 LUFS` (median `-16.35`) · `107.7–216.2 WPM` (median `178.8`) · **0 errors / 0 outliers**
+- **Integrity Checks:** Both complete editions passed with `0` missing/corrupt files, `0` non-monotonic/truncated timings, and `100%` Vorbis metadata tags populated.
 
 ---
 
@@ -55,7 +63,7 @@ To regenerate the exported lexicon after editing [`config/pronunciations.json`](
 
 ## Output Audio & Per-Verse Timing Format
 
-Generated chapters follow a deterministic folder and naming convention (`output/{voice}/{NN_BOOK}/{NN_BOOK}_{CCC}.opus` + `.timings.json`), for example `output/af_bella/01_GEN/01_GEN_001.opus` and `01_GEN_001.timings.json`.
+Generated chapters follow a deterministic folder and naming convention (`output/{voice}/{NN_BOOK}/{NN_BOOK}_{CCC}.opus` + `.timings.json`), for example `output/af_bella/01_GEN/01_GEN_001.opus` and `01_GEN_001.timings.json`. On the public CDN, audio files are hosted in flat folders (`https://bsb.ethnos.dev/audio/afbella/{NN_BOOK}_{CCC}.opus` and `https://bsb.ethnos.dev/audio/amliam/{NN_BOOK}_{CCC}.opus`), while GitHub Release archives bundle both `.opus` and `.timings.json` together by voice.
 
 - **Codec:** Mono Opus (`libopus`, 16 kbps, 48 kHz Ogg container, `-application voip`)
 - **Loudness:** Two-pass EBU R128 normalized (`-16.0 LUFS`, `-1.0 dBTP`)
@@ -117,6 +125,11 @@ uv pip install --python ./.venv/bin/python mlx-audio soundfile "misaki[en]<0.9" 
    caffeinate -i ./.venv/bin/python src/build_all.py --voice am_liam
    ```
    Maintains `data/manifest_{voice}.json` atomically per chapter so interrupted runs resume cleanly and edits to individual words/verses selectively rebuild only affected chapters.
+5. **Verify Finished Audio & Timings:**
+   ```bash
+   ./.venv/bin/python src/verify_build.py --voice af_bella
+   ./.venv/bin/python src/verify_build.py --voice am_liam
+   ```
 
 ---
 

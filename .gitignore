@@ -6,8 +6,11 @@ __pycache__/
 
 # Generated audio & outputs
 output/
+release/
 *.wav
 *.mp3
+*.opus
+*.zip
 
 # Regenerable build artifacts
 data/
